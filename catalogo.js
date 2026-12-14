@@ -3,7 +3,7 @@
   const d = document.documentElement, $ = (s) => document.querySelector(s);
   const en = () => d.getAttribute("data-lang") === "en";
   const T = {
-    tipo: { web: ["Herramienta web", "Web tool"], app: ["App", "App"], programa: ["Programa", "Program"], audio: ["Audio", "Audio"], juego: ["Juego", "Game"] },
+    tipo: { web: ["Herramienta web", "Web tool"], app: ["App", "App"], programa: ["Programa", "Program"], audio: ["Audio", "Audio"] },
     estado: { estable: ["Estable", "Stable"], beta: ["Beta", "Beta"], desarrollo: ["En desarrollo", "In development"], idea: ["Idea", "Idea"], pausado: ["En pausa", "Paused"] },
   };
   const ORDEN = { estable: 0, beta: 1, desarrollo: 2, idea: 3, pausado: 4 };

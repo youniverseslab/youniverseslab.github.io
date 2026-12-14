@@ -343,3 +343,12 @@ html[data-theme="dark"] .cat-tag.est-desarrollo { background: #221E3D; color: #B
   .top .tools-bar { gap: .25rem; }
   .theme { width: 30px; height: 28px; }
 }
+
+/* catálogo: enlaces a los catálogos de otros universos (diosdepiloto…) */
+.cat-otros-t { font-size: 1.05rem; margin: 2.6rem 0 .8rem; color: var(--muted); font-weight: 600; }
+.cat-otros { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.1rem; margin-bottom: 1rem; }
+.cat-otro { display: grid; gap: .2rem; padding: 1.1rem 1.2rem; border-radius: 16px; text-decoration: none; color: #fff; background: linear-gradient(135deg, #1b1c2e, #3a2f7a); border: 1px solid transparent; transition: transform .15s; }
+.cat-otro:hover { transform: translateY(-2px); }
+.cat-otro strong { font-size: 1.1rem; }
+.cat-otro > span { color: #cfcbe9; font-size: .92rem; }
+.cat-otro .go { color: #fff; font-weight: 600; font-size: .85rem; margin-top: .3rem; }

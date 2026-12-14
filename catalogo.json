@@ -77,21 +77,6 @@
       "destacado": false
     },
     {
-      "id": "copa-a-copa",
-      "nombre": "Copa a Copa",
-      "nombre_en": "Copa a Copa",
-      "descripcion": "Sigue tus copas de Brawl Stars y mejora tus partidas.",
-      "descripcion_en": "Track your Brawl Stars trophies and improve your games.",
-      "tipo": "juego",
-      "estado": "estable",
-      "url": "https://diosdepiloto.github.io/copa-a-copa",
-      "imagen": "img/catalogo/copa-a-copa.jpg",
-      "por": "diosdepiloto",
-      "repo": "diosdepiloto/copa-a-copa",
-      "visible": false,
-      "destacado": false
-    },
-    {
       "id": "rec",
       "nombre": "REC",
       "nombre_en": "REC",
@@ -178,21 +163,6 @@
       "imagen": "img/catalogo/escribiendomihistoria.jpg",
       "por": "",
       "repo": "youniverseslab/escribiendomihistoria",
-      "visible": false,
-      "destacado": false
-    },
-    {
-      "id": "dungeonsmelodies",
-      "nombre": "Dungeons Melodies",
-      "nombre_en": "Dungeons Melodies",
-      "descripcion": "Juego y sintetizador lo-fi a la vez (también como VST).",
-      "descripcion_en": "A game and a lo-fi synth at once (also as a VST).",
-      "tipo": "juego",
-      "estado": "estable",
-      "url": "https://diosdepiloto.itch.io/dungeonsmelodies",
-      "imagen": "",
-      "por": "diosdepiloto",
-      "repo": "",
       "visible": false,
       "destacado": false
     }

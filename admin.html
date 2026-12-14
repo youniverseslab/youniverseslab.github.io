@@ -64,7 +64,7 @@ body{padding-bottom:90px}
 "use strict";
 const REPO = "youniverseslab/youniverseslab.github.io", BRANCH = "main", FILE = "catalogo.json";
 const API = "https://api.github.com/repos/" + REPO + "/contents/", SKEY = "yv-admin-token";
-const TIPOS = [["web","Herramienta web"],["app","App"],["programa","Programa"],["audio","Audio"],["juego","Juego"]];
+const TIPOS = [["web","Herramienta web"],["app","App"],["programa","Programa"],["audio","Audio"]];
 const ESTADOS = [["estable","Estable"],["beta","Beta"],["desarrollo","En desarrollo"],["idea","Idea"],["pausado","En pausa"]];
 const $ = (s) => document.querySelector(s);
 let token = null, sha = null, data = null, guardado = "", previews = {};
