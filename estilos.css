@@ -315,3 +315,10 @@ html[data-theme="dark"] .cat-tag.est-desarrollo { background: #221E3D; color: #B
 
 .top nav { white-space: nowrap; }
 .install { white-space: nowrap; }
+
+/* ---------- copia de seguridad ---------- */
+.cp { display: grid; gap: 1rem; margin-bottom: 3rem; }
+.cp .card h2 { margin-top: 0; font-size: 1.2rem; }
+.cp-lista { display: grid; gap: .45rem; margin: .8rem 0; }
+.cp-app { display: flex; align-items: center; gap: .5rem; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.cp label.button { cursor: pointer; }

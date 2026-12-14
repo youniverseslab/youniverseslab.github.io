@@ -1,0 +1,12 @@
+# YOUNIVERSES Lab · web principal
+
+Web de **https://youniverseslab.github.io**: inicio, convertidor, catálogo, páginas de herramientas y copia de seguridad.
+Las demás apps del Lab viven en sus propios repositorios y se publican en su ruta (`/editor`, `/bus`, `/portals`…).
+
+## Cómo se edita
+
+- **Cabecera y pie de todas las páginas:** `plantillas/cabecera.html` y `plantillas/pie.html`. Después, `node scripts/paginas.mjs` los copia a todas las páginas y rehace `sitemap.xml`.
+- **Catálogo:** desde `/admin` (o editando `catalogo.json`). Las imágenes van en `img/catalogo/`.
+- **Comprobaciones:** `node scripts/comprobar.mjs` revisa enlaces rotos, JSON, errores de sintaxis y que las cabeceras estén al día. GitHub lo ejecuta solo en cada subida.
+
+Sin dependencias ni instalación: solo HTML, CSS y JavaScript.
