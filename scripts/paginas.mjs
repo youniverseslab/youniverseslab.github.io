@@ -42,7 +42,10 @@ function cabeceraPara(f, html) {
   c = c.replace(/<nav>([\s\S]*?)<\/nav>/, (_, nav) => "<nav>" + nav.replace(/<a ([^>]*?)href="([^"]+)"/g, (m, antes, href) => {
     const activa = href === "/" ? r === "/" : r === href || r === href + "/" || r.startsWith(href + "/");
     if (!activa) return m;
-    return /class="/.test(antes) ? `<a ${antes.replace(/class="([^"]*)"/, 'class="$1 on"')}href="${href}"` : `<a ${antes}href="${href}" class=on`;
+    return `<a ${antes}href="${href}" data-activa`;
+  }).replace(/<a ([^>]*)data-activa([^>]*)>/, (m, a, b) => {
+    const attrs = (a + b).replace(/\s+/g, " ").trim();
+    return /class="/.test(attrs) ? `<a ${attrs.replace(/class="([^"]*)"/, 'class="$1 on"')}>` : `<a ${attrs} class=on>`;
   }) + "</nav>");
   return c;
 }

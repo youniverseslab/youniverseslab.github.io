@@ -1,6 +1,6 @@
 // Service worker de YOUNIVERSES: permite instalar la web como app y abrirla sin conexión.
 // Estrategia: siempre primero la red (así nunca se queda una versión vieja) y, si no hay conexión, la copia guardada.
-const CACHE = "yv-202612142000";
+const CACHE = "yv-202612142200";
 // Esta dirección la comparten otras apps (/bus, /portals, /tallerdepixeles…): este service worker solo atiende
 // lo que es de la web de YOUNIVERSES y solo borra sus propias copias («yv-…»), nunca las de las demás apps.
 const OWN_DIRS = /^\/(img|editor|convertidor|herramientas|en)\//;

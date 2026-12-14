@@ -32,6 +32,21 @@
       "destacado": true
     },
     {
+      "id": "programador",
+      "nombre": "Programador de YouTube",
+      "nombre_en": "YouTube scheduler",
+      "descripcion": "Programa de escritorio para Windows: sube y programa tus vídeos y Shorts. Un solo archivo, sin instalar.",
+      "descripcion_en": "Windows desktop app: upload and schedule your videos and Shorts. A single file, no install.",
+      "tipo": "programa",
+      "estado": "beta",
+      "url": "/programador",
+      "imagen": "img/catalogo/programador.jpg",
+      "por": "",
+      "repo": "youniverseslab/programador",
+      "visible": true,
+      "destacado": false
+    },
+    {
       "id": "portals",
       "nombre": "Portals",
       "nombre_en": "Portals",
