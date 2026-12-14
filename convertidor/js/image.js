@@ -17,7 +17,7 @@ async function decodeHeic(file) {
   try { const img = new Image(); img.src = URL.createObjectURL(file); await img.decode(); return img; } catch {}
   if (!heicLib) heicLib = new Promise((res, rej) => {
     const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
-    s.onload = () => res(window.heic2any); s.onerror = () => { heicLib = null; rej(new Error("Para abrir fotos HEIC hace falta conexión a internet la primera vez" + (window.claude ? " (dentro de claude.ai no está disponible: usa youniversesvideo.netlify.app/convertidor)." : "."))); };
+    s.onload = () => res(window.heic2any); s.onerror = () => { heicLib = null; rej(new Error("Para abrir fotos HEIC hace falta conexión a internet la primera vez" + (window.claude ? " (dentro de claude.ai no está disponible: usa youniverseslab.github.io/convertidor)." : "."))); };
     document.head.append(s);
   });
   const heic2any = await heicLib;

@@ -79,7 +79,7 @@ async function loadAI(onStatus) {
     const model = await lib.AutoModel.from_pretrained("Xenova/modnet", { dtype: "fp32" });
     const processor = await lib.AutoProcessor.from_pretrained("Xenova/modnet");
     return { lib, model, processor };
-  })().catch((e) => { ai = null; throw new Error("No se pudo descargar el modelo de IA. Necesitas conexión a internet la primera vez" + (window.claude ? " (dentro de claude.ai no está disponible: usa youniversesvideo.netlify.app/convertidor)." : ".")); });
+  })().catch((e) => { ai = null; throw new Error("No se pudo descargar el modelo de IA. Necesitas conexión a internet la primera vez" + (window.claude ? " (dentro de claude.ai no está disponible: usa youniverseslab.github.io/convertidor)." : ".")); });
   return ai;
 }
 export async function removeBackgroundAI(src, onStatus) {

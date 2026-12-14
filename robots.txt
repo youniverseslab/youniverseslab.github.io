@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://youniversesvideo.github.io/sitemap.xml
+Sitemap: https://youniverseslab.github.io/sitemap.xml

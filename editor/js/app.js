@@ -1585,7 +1585,7 @@ function mediaErrorDialog(kind, e, retry) {
   const what = kind === "cam" ? "la cámara" : kind === "screen" ? "la pantalla" : "el micrófono";
   const inFrame = window.self !== window.top;
   const tips = [];
-  if (inFrame) tips.push("Esta vista está dentro de otra página y no puede pedir permisos. Abre el editor directamente en youniversesvideo.netlify.app/editor.");
+  if (inFrame) tips.push("Esta vista está dentro de otra página y no puede pedir permisos. Abre el editor directamente en youniverseslab.github.io/editor.");
   else if (name === "NotAllowedError" || name === "SecurityError") {
     if (kind === "screen") tips.push("Has cancelado la selección o el navegador no tiene permiso para grabar la pantalla.", "En Mac: Ajustes del Sistema → Privacidad y seguridad → Grabación de pantalla → activa tu navegador y reinícialo.");
     else {
@@ -1915,7 +1915,7 @@ async function runTranscribe(target, lang, style, model) {
     const net = /fetch|network|Failed to|import|CSP|Content Security/i.test(msg);
     if (!net && window.yvReport) window.yvReport(e, "transcribir");
     dialog(h("h2", {}, "No se pudo transcribir"),
-      h("p", {}, net ? "No se pudo descargar el modelo de voz. Necesitas conexión a internet la primera vez (dentro de claude.ai no está disponible: ábrelo en youniversesvideo.netlify.app/editor)." : msg),
+      h("p", {}, net ? "No se pudo descargar el modelo de voz. Necesitas conexión a internet la primera vez (dentro de claude.ai no está disponible: ábrelo en youniverseslab.github.io/editor)." : msg),
       h("div", { class: "btns" }, h("button", { class: "primary", onclick: closeDialog }, "Cerrar")));
   }
 }

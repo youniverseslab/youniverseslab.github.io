@@ -552,7 +552,7 @@ async function run(btn) {
       try { await loadFFmpeg(); }
       catch (e) {
         if (!(tab === "video" && (st.out === "mp4" || st.out === "webm") && !st.size && st.vol === "0" && !(st.trim && st.trim.on))) {
-          throw new Error("No se pudo descargar el motor de conversión. Necesitas conexión a internet la primera vez" + (window.claude ? " (dentro de claude.ai no está disponible: usa youniversesvideo.netlify.app/convertidor)." : "."));
+          throw new Error("No se pudo descargar el motor de conversión. Necesitas conexión a internet la primera vez" + (window.claude ? " (dentro de claude.ai no está disponible: usa youniverseslab.github.io/convertidor)." : "."));
         }
       }
     }
