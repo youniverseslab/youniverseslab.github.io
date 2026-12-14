@@ -1,4 +1,4 @@
-// Común a todas las páginas: idioma, instalar como app, modo sin conexión y hueco para el aviso de Netlify.
+// Común a todas las páginas: idioma, instalar como app y modo sin conexión.
 (() => {
   const d = document.documentElement;
 
@@ -47,25 +47,6 @@
     addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
   }
 
-  // ---------- aviso «Powered by Netlify» (esquina inferior derecha) ----------
-  // Si aparece, se reserva su altura abajo para que no tape nada; si el visitante lo oculta, se quita el hueco.
-  let last = -1;
-  const check = () => {
-    let h = 0;
-    for (const el of document.querySelectorAll("body > iframe, body > div, body > *")) {
-      if (el.closest("header, main, footer, #app, .yv-dialog") || el.matches("script, style, link")) continue;
-      const cs = getComputedStyle(el);
-      if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
-      const r = el.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0 && r.height < 160 && r.right > innerWidth - 40 && r.bottom > innerHeight - 40 && !el.classList.contains("conv-toast") && !/toast|dialog|menu/i.test(el.id + " " + el.className)) h = Math.max(h, innerHeight - r.top);
-    }
-    h = h ? Math.round(h + 8) : 0;
-    if (h !== last) { last = h; d.style.setProperty("--nf-badge", h + "px"); d.classList.toggle("has-nf-badge", !!h); }
-  };
-  let n = 0;
-  const tick = () => { check(); n++; setTimeout(tick, n < 20 ? 1000 : 4000); };
-  addEventListener("load", tick);
-  addEventListener("resize", check);
 })();
 
 // ---------- modo claro / oscuro ----------

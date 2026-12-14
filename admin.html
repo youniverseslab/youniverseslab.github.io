@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · YOUNIVERSES</title>
+<script>(function(){var t;try{t=localStorage.getItem("yv-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-lang","es")})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilos.css">
+<style>
+body{padding-bottom:90px}
+.adm{max-width:960px;margin:0 auto;padding:1.2rem 1.2rem 2rem}
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.adm-top h1{font-size:1.5rem;margin:0}
+.adm .card{background:var(--panel,#fff);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin-bottom:1rem}
+.adm label{display:flex;flex-direction:column;gap:.25rem;font-size:.82rem;color:var(--muted)}
+.adm input[type=text],.adm input[type=url],.adm input[type=password],.adm select,.adm textarea{font:inherit;font-size:.95rem;color:var(--ink);background:var(--panel,#fff);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;width:100%;box-sizing:border-box}
+.adm textarea{min-height:64px;resize:vertical}
+.p-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.p-head{display:flex;gap:1rem;align-items:center;margin-bottom:.8rem}
+.p-head img,.p-head .ph{width:120px;height:75px;border-radius:10px;object-fit:cover;object-position:top;border:1px solid var(--line);flex:none;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:.75rem}
+.p-head b{font-size:1.1rem;flex:1}
+.p-acc{display:flex;gap:.35rem;flex-wrap:wrap}
+.p-acc button,.adm .btn{font:inherit;font-size:.85rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:.4rem .7rem;cursor:pointer}
+.p-acc button:hover,.adm .btn:hover{border-color:var(--violet)}
+.adm .btn.prim{background:var(--violet);border-color:var(--violet);color:#fff;font-weight:600}
+.adm .btn.del{color:#C0392B}
+.p-checks{display:flex;gap:1.2rem;margin-top:.6rem;flex-wrap:wrap}
+.p-checks label{flex-direction:row;align-items:center;gap:.4rem;font-size:.9rem;color:var(--ink)}
+.p-oculto{opacity:.65}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel,#fff);border-top:1px solid var(--line);padding:.8rem 1.2rem;display:flex;justify-content:center}
+.bar>div{max-width:960px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#estado{font-size:.9rem;color:var(--muted)}
+.login{max-width:420px;margin:12vh auto;padding:0 1.2rem}
+.login p{color:var(--muted);font-size:.9rem}
+@media(max-width:620px){.p-grid{grid-template-columns:1fr}.p-head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<section class="login" id="v-login" hidden>
+  <div class="adm card">
+    <h1 style="margin-top:0">Admin del Lab</h1>
+    <p>Edita el catálogo de YOUNIVERSES. Entra con tu clave de GitHub (con permiso de escritura en «Contents» para el repositorio youniverseslab.github.io).</p>
+    <form id="f-login">
+      <input type="text" name="username" value="youniverseslab" autocomplete="username" hidden>
+      <label>Clave de acceso de GitHub<input type="password" id="clave" required placeholder="github_pat_…" autocomplete="current-password"></label>
+      <p id="msg-login" role="alert" style="color:#C0392B"></p>
+      <button class="btn prim" type="submit" id="b-entrar">Entrar</button>
+    </form>
+  </div>
+</section>
+<main class="adm" id="v-app" hidden>
+  <div class="adm-top">
+    <h1>Catálogo</h1>
+    <div class="p-acc"><a class="btn" href="/catalogo" target="_blank" rel="noopener">Ver catálogo ↗</a><button class="btn" id="b-nuevo" type="button">+ Añadir proyecto</button><button class="btn" id="b-salir" type="button">Salir</button></div>
+  </div>
+  <p class="muted" style="margin-top:-.4rem">Solo se muestran en la web los proyectos marcados como <b>visibles</b>. «Destacado» los pone primero.</p>
+  <div id="lista"></div>
+</main>
+<div class="bar" id="v-bar" hidden><div><span id="estado">Todo guardado</span><button class="btn prim" id="b-guardar" type="button" disabled>Guardar cambios</button></div></div>
+<script>
+(() => {
+"use strict";
+const REPO = "youniverseslab/youniverseslab.github.io", BRANCH = "main", FILE = "catalogo.json";
+const API = "https://api.github.com/repos/" + REPO + "/contents/", SKEY = "yv-admin-token";
+const TIPOS = [["web","Herramienta web"],["app","App"],["programa","Programa"],["audio","Audio"],["juego","Juego"]];
+const ESTADOS = [["estable","Estable"],["beta","Beta"],["desarrollo","En desarrollo"],["idea","Idea"],["pausado","En pausa"]];
+const $ = (s) => document.querySelector(s);
+let token = null, sha = null, data = null, guardado = "", previews = {};
+try { token = localStorage.getItem(SKEY); } catch {}
+
+const gh = (method, path, body) => fetch(path.startsWith("https://") ? path : API + path, { method, cache: "no-store",
+  headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+  body: body ? JSON.stringify(body) : undefined }).then(async (r) => {
+  if (r.status === 401) { salir("La clave no es válida o ha caducado."); throw new Error("Clave no válida"); }
+  const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.message) || "Error " + r.status); return j; });
+const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
+const unb64 = (b) => decodeURIComponent(escape(atob(String(b).replace(/\s/g, ""))));
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+function salir(msg) { try { localStorage.removeItem(SKEY); } catch {} token = null; $("#v-app").hidden = $("#v-bar").hidden = true; $("#v-login").hidden = false; $("#msg-login").textContent = msg || ""; }
+function estado(txt) { $("#estado").textContent = txt; }
+function cambiado() { const sucio = JSON.stringify(data) !== guardado; $("#b-guardar").disabled = !sucio; estado(sucio ? "Cambios sin guardar" : "Todo guardado"); }
+
+function pintar() {
+  const ps = data.proyectos;
+  $("#lista").innerHTML = ps.map((p, i) => {
+    const img = p.imagen ? `<img src="${esc(previews[p.imagen] || "/" + p.imagen)}" alt="">` : `<span class="ph">Sin imagen</span>`;
+    const sel = (k, ops) => `<select data-i="${i}" data-k="${k}">${ops.map(([v, l]) => `<option value="${v}"${p[k] === v ? " selected" : ""}>${l}</option>`).join("")}</select>`;
+    const txt = (k, l, tipo = "text") => `<label>${l}<input type="${tipo}" data-i="${i}" data-k="${k}" value="${esc(p[k])}"></label>`;
+    const area = (k, l) => `<label>${l}<textarea data-i="${i}" data-k="${k}">${esc(p[k])}</textarea></label>`;
+    return `<section class="card${p.visible ? "" : " p-oculto"}">
+      <div class="p-head">${img}<b>${esc(p.nombre || "Sin nombre")}</b>
+        <div class="p-acc"><button type="button" data-acc="arriba" data-i="${i}" aria-label="Subir">↑</button><button type="button" data-acc="abajo" data-i="${i}" aria-label="Bajar">↓</button>
+        <label class="btn" style="flex-direction:row;color:var(--ink);font-size:.85rem">Imagen…<input type="file" accept="image/*" data-img="${i}" hidden></label>
+        <button type="button" class="del" data-acc="borrar" data-i="${i}">Borrar</button></div></div>
+      <div class="p-grid">${txt("nombre", "Nombre")}${txt("nombre_en", "Nombre en inglés")}${area("descripcion", "Descripción")}${area("descripcion_en", "Descripción en inglés")}
+        <label>Tipo${sel("tipo", TIPOS)}</label><label>Estado${sel("estado", ESTADOS)}</label>
+        ${txt("url", "Dirección (p. ej. /bus o https://…)")}${txt("por", "Por (alias, opcional)")}${txt("repo", "Repositorio (para la fecha, p. ej. youniverseslab/bus)")}${txt("id", "Identificador")}</div>
+      <div class="p-checks"><label><input type="checkbox" data-i="${i}" data-k="visible"${p.visible ? " checked" : ""}> Visible en la web</label><label><input type="checkbox" data-i="${i}" data-k="destacado"${p.destacado ? " checked" : ""}> Destacado</label></div>
+    </section>`;
+  }).join("");
+}
+document.addEventListener("input", (e) => { const el = e.target; if (!el.dataset.k) return; const p = data.proyectos[+el.dataset.i]; p[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value; if (el.type === "checkbox") pintar(); cambiado(); });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-acc]"); if (!b) return; const i = +b.dataset.i, ps = data.proyectos;
+  if (b.dataset.acc === "arriba" && i > 0) [ps[i - 1], ps[i]] = [ps[i], ps[i - 1]];
+  if (b.dataset.acc === "abajo" && i < ps.length - 1) [ps[i + 1], ps[i]] = [ps[i], ps[i + 1]];
+  if (b.dataset.acc === "borrar" && confirm("¿Borrar «" + (ps[i].nombre || "este proyecto") + "» del catálogo?")) ps.splice(i, 1);
+  pintar(); cambiado();
+});
+document.addEventListener("change", async (e) => {
+  const el = e.target; if (!el.dataset.img || !el.files[0]) return; const p = data.proyectos[+el.dataset.img];
+  estado("Subiendo imagen…");
+  try {
+    const bmp = await createImageBitmap(el.files[0]); const s = Math.min(1, 1280 / bmp.width);
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s); c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", .82));
+    const b64img = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(",")[1]); fr.readAsDataURL(blob); });
+    const path = "img/catalogo/" + (p.id || "proyecto").replace(/[^a-z0-9-]/gi, "") + "-" + Date.now() + ".jpg";
+    await gh("PUT", path, { message: "Admin: imagen de " + (p.nombre || p.id), content: b64img, branch: BRANCH });
+    previews[path] = URL.createObjectURL(blob); p.imagen = path; pintar(); cambiado(); estado("Imagen subida. Recuerda guardar.");
+  } catch (err) { estado("No se pudo subir la imagen: " + err.message); }
+});
+$("#b-nuevo").addEventListener("click", () => { data.proyectos.unshift({ id: "nuevo-" + Date.now().toString(36), nombre: "Proyecto nuevo", nombre_en: "", descripcion: "", descripcion_en: "", tipo: "web", estado: "desarrollo", url: "", imagen: "", por: "", repo: "", visible: false, destacado: false }); pintar(); cambiado(); scrollTo(0, 0); });
+$("#b-guardar").addEventListener("click", async () => {
+  const b = $("#b-guardar"); b.disabled = true; estado("Guardando…");
+  try { const j = await gh("PUT", FILE, { message: "Admin: actualiza el catálogo", content: b64(JSON.stringify(data, null, 2) + "\n"), sha, branch: BRANCH }); sha = j.content.sha; guardado = JSON.stringify(data); cambiado(); estado("Guardado. Se verá en la web en uno o dos minutos."); }
+  catch (err) { b.disabled = false; estado(/sha|match/i.test(err.message) ? "El catálogo ha cambiado desde otro sitio: recarga y repite el cambio." : "No se pudo guardar: " + err.message); }
+});
+$("#b-salir").addEventListener("click", () => { if (JSON.stringify(data) !== guardado && !confirm("Hay cambios sin guardar. ¿Salir igualmente?")) return; salir(); });
+addEventListener("beforeunload", (e) => { if (data && JSON.stringify(data) !== guardado) e.preventDefault(); });
+
+async function empezar() {
+  $("#v-login").hidden = true; $("#v-app").hidden = $("#v-bar").hidden = false; $("#lista").innerHTML = '<p class="muted">Cargando…</p>';
+  try { const j = await gh("GET", FILE + "?ref=" + BRANCH); sha = j.sha; data = JSON.parse(unb64(j.content)); data.proyectos = data.proyectos || []; guardado = JSON.stringify(data); pintar(); cambiado(); }
+  catch (err) { $("#lista").innerHTML = '<p class="muted">No se pudo cargar: ' + esc(err.message) + "</p>"; }
+}
+$("#f-login").addEventListener("submit", async (e) => {
+  e.preventDefault(); const b = $("#b-entrar"); b.disabled = true; token = $("#clave").value.trim();
+  try {
+    const r = await fetch("https://api.github.com/repos/" + REPO, { headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } });
+    const j = await r.json();
+    if (!r.ok) throw new Error(r.status === 401 ? "Clave no válida." : "Esa clave no tiene acceso a la web.");
+    if (!(j.permissions && j.permissions.push)) throw new Error("La clave solo puede leer: dale permiso de escritura en «Contents».");
+    try { localStorage.setItem(SKEY, token); } catch {} $("#clave").value = ""; empezar();
+  } catch (err) { token = null; $("#msg-login").textContent = err.message; } finally { b.disabled = false; }
+});
+if (token) empezar(); else salir();
+})();
+</script>
+</body>
+</html>

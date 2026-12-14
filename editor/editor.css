@@ -12,7 +12,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 button:disabled { opacity: .35; cursor: default; }
 input, select, textarea { font: inherit; color: var(--ink); }
 
-#app { --tl-h: 196px; height: calc(100dvh - var(--nf-badge, 0px)); display: grid; grid-template-rows: calc(52px + var(--safe-t)) minmax(0, 1fr) 14px 44px var(--tl-h) calc(62px + var(--safe-b)); }
+#app { --tl-h: 196px; height: 100dvh; display: grid; grid-template-rows: calc(52px + var(--safe-t)) minmax(0, 1fr) 14px 44px var(--tl-h) calc(62px + var(--safe-b)); }
 
 .bar { display: flex; align-items: center; gap: .4rem; padding: 0 .6rem; background: var(--bar); }
 .bar.top { padding-top: var(--safe-t); border-bottom: 1px solid var(--line); }

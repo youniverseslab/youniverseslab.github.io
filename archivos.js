@@ -1,7 +1,7 @@
 // Dónde se guardan los archivos pesados: el ejemplo del editor y las herramientas de PDF.
-// Si están en el repositorio de GitHub «youniverses-archivos», se descargan desde allí (gratis, a través de jsDelivr)
-// y no gastan créditos de Netlify. Si GitHub falla o el usuario está vacío, se usan las copias de esta web.
-export const GITHUB_USUARIO = "youniverseslab";
+// Ahora la web está en GitHub Pages, así que se sirven desde esta misma web (carpetas editor/ejemplo y convertidor/vendor).
+// Si algún día se quiere servirlos desde jsDelivr, basta con poner aquí el usuario u organización de GitHub.
+export const GITHUB_USUARIO = "";
 export const REPO = "youniverses-archivos";
 export const REMOTO = GITHUB_USUARIO ? `https://cdn.jsdelivr.net/gh/${GITHUB_USUARIO}/${REPO}@main/` : "";
 

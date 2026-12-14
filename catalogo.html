@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" data-title-es="Catálogo · YOUNIVERSES" data-title-en="Catalog · YOUNIVERSES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){var l;try{l=localStorage.getItem("yv-lang")}catch(e){}if(l!=="es"&&l!=="en")l=/^es/i.test(navigator.language||"es")?"es":"en";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l;})();</script>
+  <script>(function(){var t;try{t=localStorage.getItem("yv-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);})();</script>
+  <title>Catálogo · YOUNIVERSES</title>
+  <meta name="description" content="Todo lo que sale de YOUNIVERSES Lab: herramientas, apps, programas y juegos. Gratis y en tu dispositivo.">
+  
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/img/favicon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#6C5CE7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YOUNIVERSES">
+  <meta property="og:title" content="Catálogo · YOUNIVERSES">
+  <meta property="og:description" content="Todo lo que sale de YOUNIVERSES Lab: herramientas, apps, programas y juegos. Gratis y en tu dispositivo.">
+  <meta property="og:image" content="https://youniverseslab.github.io/img/simbolo-512.png">
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/site.js" defer></script>
+  <script src="/catalogo.js" defer></script>
+  <link rel="canonical" href="https://youniverseslab.github.io/catalogo">
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="logo"><img class="logo-light" src="/img/logo.svg" alt="YOUNIVERSES" width="190" height="44"><img class="logo-dark" src="/img/logo-oscuro.svg" alt="YOUNIVERSES" width="190" height="44"></a>
+    <nav><a href="/"><span class="es">Inicio</span><span class="en">Home</span></a><a href="/editor" target="_blank" rel="noopener"><span class="es">Editor</span><span class="en">Editor</span></a><a href="/convertidor"><span class="es">Convertidor</span><span class="en">Converter</span></a><a href="/catalogo" class=on><span class="es">Catálogo</span><span class="en">Catalog</span></a><a class="es" href="/herramientas">Herramientas</a><a class="en" href="/en/tools">Tools</a><a href="/programador"><span class="es">Programador</span><span class="en">Scheduler</span></a><a href="/contacto"><span class="es">Contacto</span><span class="en">Contact</span></a></nav>
+      <div class="tools-bar">
+        <button type="button" class="theme" data-theme-toggle aria-label="Modo claro u oscuro / Light or dark mode" title="Modo claro u oscuro / Light or dark mode"><span class="t-dark">☾</span><span class="t-light">☀</span></button>
+        <button type="button" class="install" hidden title="Instalar como app / Install as an app"><span class="es">⬇ Instalar</span><span class="en">⬇ Install</span></button>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-set-lang="es" aria-label="Español">ESP</button><button type="button" data-set-lang="en" aria-label="English">ENG</button>
+        </div>
+      </div>
+  </header>
+  <main>
+    <section class="hero small">
+      <h1><span class="es">Catálogo</span><span class="en">Catalog</span></h1>
+      <p class="lead"><span class="es">Todo lo que sale del Lab: herramientas, apps, programas y juegos. Gratis y funcionando en tu dispositivo.</span><span class="en">Everything that comes out of the Lab: tools, apps, programs and games. Free and running on your device.</span></p>
+    </section>
+    <section class="cat">
+      <div class="cat-barra">
+        <label class="sr" for="cat-q"><span class="es">Buscar</span><span class="en">Search</span></label>
+        <input id="cat-q" type="search" placeholder="Buscar…" autocomplete="off">
+        <label class="sr" for="cat-orden"><span class="es">Ordenar</span><span class="en">Sort</span></label>
+        <select id="cat-orden">
+          <option value="madurez">Más maduras</option>
+          <option value="recientes">Recientes</option>
+          <option value="nombre">Nombre</option>
+        </select>
+        <div class="cat-vista" role="group" aria-label="Vista / View">
+          <button type="button" data-vista="tarjetas"><span class="es">Tarjetas</span><span class="en">Cards</span></button><button type="button" data-vista="lista"><span class="es">Lista</span><span class="en">List</span></button>
+        </div>
+      </div>
+      <div class="cat-filtros"><span class="cat-lbl"><span class="es">Tipo</span><span class="en">Type</span></span><div id="cat-tipos" class="cat-chips"></div></div>
+      <div class="cat-filtros"><span class="cat-lbl"><span class="es">Estado</span><span class="en">Status</span></span><div id="cat-estados" class="cat-chips"></div><span id="cat-cuenta" class="cat-cuenta"></span></div>
+      <div id="cat-lista" class="cat-tarjetas" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer>
+    <p><a href="/editor" target="_blank" rel="noopener">Editor</a> · <a href="/convertidor"><span class="es">Convertidor</span><span class="en">Converter</span></a> · <a class="es" href="/herramientas">Herramientas</a><a class="en" href="/en/tools">Tools</a> · <a href="/programador"><span class="es">Programador</span><span class="en">Scheduler</span></a> · <a href="/novedades"><span class="es">Novedades</span><span class="en">What's new</span></a> · <a href="/contacto"><span class="es">Contacto</span><span class="en">Contact</span></a> · <a href="/privacidad"><span class="es">Privacidad</span><span class="en">Privacy</span></a> · <a href="/terminos"><span class="es">Términos</span><span class="en">Terms</span></a> · <a href="mailto:youniverses.info@gmail.com">youniverses.info@gmail.com</a></p>
+    <p class="fine"><span class="es">YOUNIVERSES no está afiliado, patrocinado ni respaldado por YouTube ni Google. El programador de YouTube utiliza los Servicios de la API de YouTube.</span><span class="en">YOUNIVERSES is not affiliated with, sponsored or endorsed by YouTube or Google. The YouTube scheduler uses the YouTube API Services.</span></p>
+    <p class="fine">© 2026 YOUNIVERSES</p>
+  </footer>
+
+</body>
+</html>
