@@ -9,8 +9,8 @@ const RAIZ = new URL("..", import.meta.url).pathname;
 const SITIO = "https://youniverseslab.github.io";
 const CHECK = process.argv.includes("--check");
 // Páginas que no llevan la cabecera común (tienen la suya) o que no van al mapa del sitio.
-const SIN_CABECERA = new Set(["admin.html"]);
-const FUERA_DEL_MAPA = new Set(["404.html", "admin.html"]);
+const SIN_CABECERA = new Set(["admin.html", "projects.html"]);
+const FUERA_DEL_MAPA = new Set(["404.html", "admin.html", "projects.html"]);
 // Rutas que viven en otros repositorios pero forman parte de la web principal.
 const EXTRA_EN_MAPA = ["/editor/", "/convertidor/"];
 

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /projects
 
 Sitemap: https://youniverseslab.github.io/sitemap.xml
