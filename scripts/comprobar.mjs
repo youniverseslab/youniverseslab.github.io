@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 
 const RAIZ = new URL("..", import.meta.url).pathname;
 // Rutas que existen en la misma dirección pero viven en otros repositorios de youniverseslab.
-const OTROS_REPOS = ["editor", "bus", "portals", "beats", "revela", "rec", "saladelectura", "escribiendomihistoria", "tallerdepixeles"];
+const OTROS_REPOS = ["editor", "convertidor", "bus", "portals", "beats", "revela", "rec", "saladelectura", "escribiendomihistoria", "tallerdepixeles"];
 const errores = [];
 
 function archivos(dir = RAIZ) {

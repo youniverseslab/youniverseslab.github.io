@@ -12,7 +12,7 @@ const CHECK = process.argv.includes("--check");
 const SIN_CABECERA = new Set(["admin.html"]);
 const FUERA_DEL_MAPA = new Set(["404.html", "admin.html"]);
 // Rutas que viven en otros repositorios pero forman parte de la web principal.
-const EXTRA_EN_MAPA = ["/editor/"];
+const EXTRA_EN_MAPA = ["/editor/", "/convertidor/"];
 
 const quitarComentario = (s) => s.replace(/^<!--[\s\S]*?-->\n/, "").trim();
 const CABECERA = quitarComentario(readFileSync(join(RAIZ, "plantillas/cabecera.html"), "utf8"));
@@ -21,7 +21,7 @@ const PIE = quitarComentario(readFileSync(join(RAIZ, "plantillas/pie.html"), "ut
 function paginas(dir = RAIZ) {
   return readdirSync(dir).flatMap((n) => {
     const p = join(dir, n);
-    if (n.startsWith(".") || ["node_modules", "plantillas", "scripts", "img", "editor"].includes(n)) return [];
+    if (n.startsWith(".") || ["node_modules", "plantillas", "scripts", "img"].includes(n)) return [];
     if (statSync(p).isDirectory()) return paginas(p);
     return n.endsWith(".html") ? [relative(RAIZ, p).split(sep).join("/")] : [];
   });

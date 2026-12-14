@@ -1,7 +1,7 @@
 # YOUNIVERSES Lab · web principal
 
-Web de **https://youniverseslab.github.io**: inicio, convertidor, catálogo, páginas de herramientas y copia de seguridad.
-Las demás apps del Lab viven en sus propios repositorios y se publican en su ruta (`/editor`, `/bus`, `/portals`…).
+Web de **https://youniverseslab.github.io**: inicio, catálogo, páginas de herramientas, copia de seguridad y los archivos comunes (estilos, idioma, iconos) que usan las demás apps.
+Las demás apps del Lab viven en sus propios repositorios y se publican en su ruta (`/editor`, `/convertidor`, `/bus`, `/portals`…).
 
 ## Cómo se edita
 
