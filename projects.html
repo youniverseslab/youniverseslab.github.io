@@ -23,15 +23,20 @@ body{padding-bottom:90px}
 .org .btn.del{color:#C0392B}
 .org .btn:disabled{opacity:.5;cursor:default}
 .acc{display:flex;gap:.4rem;flex-wrap:wrap}
-.resumen{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0 1rem;font-size:.85rem;color:var(--muted)}
-.resumen b{color:var(--ink)}
-.herr{display:grid;grid-template-columns:1fr auto;gap:.5rem;margin-bottom:.6rem}
 .org input,.org select,.org textarea{font:inherit;font-size:.95rem;color:var(--ink);background:var(--panel,#fff);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;width:100%;box-sizing:border-box}
 .org textarea{min-height:90px;resize:vertical}
-.chips{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.45rem;align-items:center}
-.chips .lbl{font-size:.78rem;color:var(--muted);min-width:4.6rem}
-.chip{font:inherit;font-size:.82rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.28rem .7rem;cursor:pointer}
-.chip.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.org input:focus,.org select:focus,.org textarea:focus{outline:none;border-color:var(--violet)}
+.herr{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.9rem 0 .2rem}
+.herr #q{flex:1 1 260px;height:40px;border-radius:12px}
+.org .herr select{width:auto;height:40px;border-radius:12px;padding:0 1.7rem 0 .8rem;font-size:.88rem;color:var(--ink);-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238B8A9E' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .7rem center;background-size:10px 6px;cursor:pointer}
+.org .herr select.activo{border-color:var(--violet);color:var(--violet);font-weight:600}
+.resumen{display:flex;gap:.2rem;flex-wrap:wrap;margin:.5rem 0 .4rem;font-size:.85rem}
+.resumen button{all:unset;cursor:pointer;color:var(--muted);padding:.3rem .55rem;border-radius:8px;white-space:nowrap}
+.resumen button b{color:var(--ink);font-weight:700;margin-right:.2rem}
+.resumen button:hover{background:var(--soft)}
+.resumen button.on{background:var(--soft);color:var(--violet);box-shadow:inset 0 0 0 1px var(--violet)}
+.resumen button.on b{color:var(--violet)}
+.resumen .sep{width:1px;background:var(--line);margin:.3rem .3rem}
 .grupo{margin-top:1.4rem}
 .grupo h2{font-size:1rem;margin:0 0 .6rem;display:flex;gap:.5rem;align-items:baseline}
 .grupo h2 small{color:var(--muted);font-weight:400;font-size:.82rem}
@@ -42,6 +47,8 @@ body{padding-bottom:90px}
 .tj>*{min-width:0}.tj .fila:first-child{flex-wrap:nowrap;align-items:flex-start}.tj .fila:first-child .pri{margin-top:.42rem}.tj b{font-size:.98rem;flex:1;min-width:0}
 .tj .sig{font-size:.86rem;color:var(--ink);opacity:.85}
 .tj .sig::before{content:"→ ";color:var(--violet);font-weight:700}
+.tj .ir{flex:none;font-size:.8rem;font-weight:600;color:var(--violet);text-decoration:none;padding:.1rem .45rem;border-radius:8px}
+.tj .ir:hover{background:var(--soft)}
 .tj .donde{min-width:0;flex:1;font-size:.76rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .est{font-size:.72rem;font-weight:600;border-radius:999px;padding:.12rem .5rem;white-space:nowrap}
 .est-idea{background:#ECE9F7;color:#5B4BB7}.est-desarrollo{background:#E3F0FC;color:#1F6FB2}.est-pulir{background:#FDF1D8;color:#9A6400}.est-estable{background:#E2F4E8;color:#23794A}.est-pausado{background:#EEE;color:#666}
@@ -67,7 +74,7 @@ dialog::backdrop{background:rgba(10,10,20,.45)}
 .login{max-width:440px;margin:10vh auto;padding:0 1.2rem}
 .login .caja{border:1px solid var(--line);border-radius:16px;padding:1.2rem;background:var(--panel,#fff)}
 .login p{color:var(--muted);font-size:.9rem}
-@media(max-width:560px){.dlg .dos{grid-template-columns:1fr 1fr}.herr{grid-template-columns:1fr}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-1rem;padding-right:1rem}.chips::-webkit-scrollbar{display:none}.chips .chip{flex:none}.chips .lbl{min-width:auto;flex:none}}
+@media(max-width:560px){.dlg .dos{grid-template-columns:1fr 1fr}.herr #q{flex-basis:100%}.org .herr select{flex:1 1 0;min-width:0;padding:0 1.4rem 0 .6rem;background-position:right .5rem center;font-size:.84rem}.resumen{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-1rem}.resumen::-webkit-scrollbar{display:none}}
 </style>
 </head>
 <body>
@@ -89,14 +96,13 @@ dialog::backdrop{background:rgba(10,10,20,.45)}
     <h1><span class="pj-logo" role="img" aria-label="PROjects"><svg class="pj-sim" viewBox="0 0 132 140" aria-hidden="true"><g transform="translate(66 70) rotate(-18)"><path d="M -51.84 0 A 51.84 14.08 0 0 1 51.84 0" fill="none" stroke="currentColor" stroke-width="4.16" stroke-linecap="round"/></g><circle cx="66" cy="70" r="32" fill="#6C5CE7"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M52 58h28"/><path d="M52 70h28"/><path d="M52 82h18"/></g><g transform="translate(66 70) rotate(-18)"><path d="M -51.84 0 A 51.84 14.08 0 0 0 51.84 0" fill="none" stroke="currentColor" stroke-width="4.16" stroke-linecap="round"/><circle cx="37.3248" cy="-9.856" r="4.48" fill="currentColor"/></g></svg><span class="pj-txt"><b>PRO</b>JECTS</span></span></h1>
     <div class="acc"><button class="btn prim" id="b-nuevo" type="button">+ Proyecto</button><button class="btn" id="b-grupos" type="button">Grupos</button><button class="btn" id="b-salir" type="button">Salir</button></div>
   </div>
-  <div class="resumen" id="resumen"></div>
   <div class="herr">
     <input id="q" type="search" placeholder="Buscar en nombre, siguiente paso o notas…" autocomplete="off">
-    <select id="agrupar" aria-label="Agrupar por"><option value="grupo">Agrupar por grupo</option><option value="estado">Agrupar por estado</option><option value="prioridad">Agrupar por prioridad</option><option value="identidad">Agrupar por identidad</option></select>
+    <select id="f-identidad" aria-label="Identidad"></select>
+    <select id="f-prioridad" aria-label="Prioridad"></select>
+    <select id="agrupar" aria-label="Agrupar por"><option value="grupo">Por grupo</option><option value="estado">Por estado</option><option value="prioridad">Por prioridad</option><option value="identidad">Por identidad</option></select>
   </div>
-  <div class="chips" id="f-identidad"></div>
-  <div class="chips" id="f-estado"></div>
-  <div class="chips" id="f-prioridad"></div>
+  <div class="resumen" id="resumen" role="toolbar" aria-label="Filtrar por estado"></div>
   <div id="lista"></div>
 </main>
 
@@ -113,6 +119,7 @@ dialog::backdrop{background:rgba(10,10,20,.45)}
   </div>
   <label>Siguiente paso<input name="siguiente" placeholder="Lo próximo que hay que hacer"></label>
   <label>Dónde está<input name="donde" placeholder="Repositorio, dirección o «Fuera de GitHub»"></label>
+  <label>Enlace a su página<input name="url" type="url" placeholder="https://…"></label>
   <label>Notas<textarea name="notas"></textarea></label>
   <div class="pie">
     <div class="acc"><button class="btn" type="button" data-mov="-1" aria-label="Subir">↑</button><button class="btn" type="button" data-mov="1" aria-label="Bajar">↓</button><button class="btn del" type="button" id="b-borrar">Borrar</button></div>
@@ -155,26 +162,29 @@ function salir(msg) { try { localStorage.removeItem(SKEY); } catch {} token = nu
 function estado(t) { $("#estado").textContent = t; }
 function cambiado() { const sucio = JSON.stringify(data) !== guardado; $("#b-guardar").disabled = !sucio; estado(sucio ? "Cambios sin guardar" : "Todo guardado"); }
 
-function chips(id, clave, lista, etiqueta) {
-  $(id).innerHTML = `<span class="lbl">${etiqueta}</span>` + [["", "Todos"], ...lista].map(([v, l]) =>
-    `<button type="button" class="chip${filtros[clave] === v ? " on" : ""}" data-f="${clave}" data-v="${v}">${l}</button>`).join("");
+function selector(id, clave, lista, todos) {
+  const el = $(id);
+  el.innerHTML = `<option value="">${todos}</option>` + lista.map(([v, l]) => `<option value="${v}"${filtros[clave] === v ? " selected" : ""}>${l}</option>`).join("");
+  el.value = filtros[clave]; el.classList.toggle("activo", !!filtros[clave]);
 }
 function tarjeta(p) {
   const i = data.proyectos.indexOf(p);
-  return `<button type="button" class="tj" data-i="${i}">
+  const url = /^https?:\/\//.test(p.url || "") ? p.url : "";
+  return `<div class="tj" role="button" tabindex="0" data-i="${i}">
     <span class="fila"><span class="pri pri-${esc(p.prioridad)}" title="Prioridad ${esc(nombreDe(PRIORIDADES, p.prioridad))}"></span><b>${esc(p.nombre)}</b><span class="est est-${esc(p.estado)}">${esc(nombreDe(ESTADOS, p.estado))}</span></span>
     ${p.siguiente && p.siguiente !== "—" ? `<span class="sig">${esc(p.siguiente)}</span>` : ""}
-    <span class="fila"><span class="ide">${esc(nombreDe(IDENTIDADES, p.identidad))}</span><span class="donde">${esc(p.donde)}</span></span>
-  </button>`;
+    <span class="fila"><span class="ide">${esc(nombreDe(IDENTIDADES, p.identidad))}</span><span class="donde">${esc(p.donde)}</span>${url ? `<a class="ir" href="${esc(url)}" target="_blank" rel="noopener" title="Abrir ${esc(url)}">Abrir ↗</a>` : ""}</span>
+  </div>`;
 }
 function pintar() {
-  chips("#f-identidad", "identidad", IDENTIDADES, "Identidad");
-  chips("#f-estado", "estado", ESTADOS, "Estado");
-  chips("#f-prioridad", "prioridad", PRIORIDADES, "Prioridad");
+  selector("#f-identidad", "identidad", IDENTIDADES, "Identidad");
+  selector("#f-prioridad", "prioridad", PRIORIDADES, "Prioridad");
   $("#agrupar").value = vista.agrupar;
   const ps = data.proyectos;
   const cuenta = (k, v) => ps.filter((p) => p[k] === v).length;
-  $("#resumen").innerHTML = `<span><b>${ps.length}</b> proyectos</span>·` + ESTADOS.map(([v, l]) => `<span><b>${cuenta("estado", v)}</b> ${l.toLowerCase()}</span>`).join("·") + `·<span><b>${cuenta("prioridad", "alta")}</b> prioridad alta</span>`;
+  const bt = (clave, v, n, l) => `<button type="button" class="${filtros[clave] === v ? "on" : ""}" data-f="${clave}" data-v="${v}" aria-pressed="${filtros[clave] === v}"><b>${n}</b>${l}</button>`;
+  $("#resumen").innerHTML = bt("estado", "", ps.length, "todos") + ESTADOS.map(([v, l]) => bt("estado", v, cuenta("estado", v), l.toLowerCase())).join("")
+    + '<span class="sep"></span>' + bt("prioridad", "alta", cuenta("prioridad", "alta"), "prioridad alta");
   const q = vista.q.toLowerCase();
   const vis = ps.filter((p) => Object.entries(filtros).every(([k, v]) => !v || p[k] === v) &&
     (!q || [p.nombre, p.siguiente, p.notas, p.donde].join(" ").toLowerCase().includes(q)));
@@ -195,14 +205,14 @@ const opciones = (lista, v) => lista.map(([k, l]) => `<option value="${esc(k)}"$
 function abrir(i) {
   editando = i; const p = data.proyectos[i];
   $("#d-titulo").textContent = p.nombre || "Proyecto nuevo";
-  fp.nombre.value = p.nombre || ""; fp.siguiente.value = p.siguiente || ""; fp.donde.value = p.donde || ""; fp.notas.value = p.notas || "";
+  fp.nombre.value = p.nombre || ""; fp.siguiente.value = p.siguiente || ""; fp.donde.value = p.donde || ""; fp.url.value = p.url || ""; fp.notas.value = p.notas || "";
   fp.grupo.innerHTML = opciones(data.grupos.map((g) => [g.id, g.nombre]), p.grupo);
   fp.identidad.innerHTML = opciones(IDENTIDADES, p.identidad); fp.estado.innerHTML = opciones(ESTADOS, p.estado); fp.prioridad.innerHTML = opciones(PRIORIDADES, p.prioridad);
   $("#d-proy").showModal();
 }
 fp.addEventListener("submit", () => {
   const p = data.proyectos[editando], antes = JSON.stringify(p);
-  for (const k of ["nombre", "grupo", "identidad", "estado", "prioridad", "siguiente", "donde", "notas"]) p[k] = fp[k].value.trim();
+  for (const k of ["nombre", "grupo", "identidad", "estado", "prioridad", "siguiente", "donde", "url", "notas"]) p[k] = fp[k].value.trim();
   if (JSON.stringify(p) !== antes) p.actualizado = hoy();
   delete p._nuevo;
 });
@@ -225,7 +235,7 @@ document.querySelectorAll("[data-mov]").forEach((b) => b.addEventListener("click
 }));
 $("#b-nuevo").addEventListener("click", () => {
   const g = vista.agrupar === "grupo" && data.grupos[0] ? data.grupos[0].id : (data.grupos[0] || {}).id || "";
-  data.proyectos.unshift({ id: "p-" + Date.now().toString(36), nombre: "", grupo: g, identidad: "lab", estado: "idea", prioridad: "media", donde: "", siguiente: "", notas: "", actualizado: hoy(), _nuevo: true });
+  data.proyectos.unshift({ id: "p-" + Date.now().toString(36), nombre: "", grupo: g, identidad: "lab", estado: "idea", prioridad: "media", donde: "", url: "", siguiente: "", notas: "", actualizado: hoy(), _nuevo: true });
   abrir(0); fp.nombre.focus();
 });
 
@@ -249,9 +259,14 @@ $("#gr-lista").addEventListener("click", (e) => {
 
 /* --- filtros y búsqueda --- */
 document.addEventListener("click", (e) => {
-  const c = e.target.closest("[data-f]"); if (c) { filtros[c.dataset.f] = c.dataset.v; pintar(); return; }
+  const c = e.target.closest("[data-f]");
+  if (c) { const k = c.dataset.f, v = c.dataset.v; filtros[k] = k === "prioridad" && filtros[k] === v ? "" : v; pintar(); return; }
+  if (e.target.closest("a")) return;
   const t = e.target.closest(".tj"); if (t) abrir(+t.dataset.i);
 });
+$("#f-identidad").addEventListener("change", (e) => { filtros.identidad = e.target.value; pintar(); });
+$("#f-prioridad").addEventListener("change", (e) => { filtros.prioridad = e.target.value; pintar(); });
+document.addEventListener("keydown", (e) => { const t = e.target.closest && e.target.closest(".tj"); if (t && e.target === t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrir(+t.dataset.i); } });
 $("#q").addEventListener("input", (e) => { vista.q = e.target.value; pintar(); });
 $("#agrupar").addEventListener("change", (e) => { vista.agrupar = e.target.value; try { localStorage.setItem("yv-projects-agrupar", vista.agrupar); } catch {} pintar(); });
 
