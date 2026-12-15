@@ -37,6 +37,11 @@ body{padding-bottom:90px}
 .resumen button.on{background:var(--soft);color:var(--violet);box-shadow:inset 0 0 0 1px var(--violet)}
 .resumen button.on b{color:var(--violet)}
 .resumen .sep{width:1px;background:var(--line);margin:.3rem .3rem}
+.rama{margin-top:2rem}
+.rama>h2{font-size:1.25rem;margin:0 0 .2rem;display:flex;gap:.55rem;align-items:baseline;padding-bottom:.45rem;border-bottom:2px solid var(--line)}
+.rama>h2 small{color:var(--muted);font-weight:400;font-size:.85rem}
+.rama .grupo{margin-top:1rem}
+.rama .grupo h2{font-size:.92rem;color:var(--muted);text-transform:none}
 .grupo{margin-top:1.4rem}
 .grupo h2{font-size:1rem;margin:0 0 .6rem;display:flex;gap:.5rem;align-items:baseline}
 .grupo h2 small{color:var(--muted);font-weight:400;font-size:.82rem}
@@ -67,6 +72,10 @@ dialog::backdrop{background:rgba(10,10,20,.45)}
 .dlg .pie{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
 .gr-fila{display:flex;gap:.35rem;align-items:center;margin-bottom:.45rem}
 .gr-fila input{flex:1}
+.gr-fila select{width:auto;flex:none}
+.gr-rama{margin:.9rem 0 .4rem;font-size:.85rem;color:var(--muted)}
+.gr-rama:first-child{margin-top:0}
+#gr-lista{max-height:60vh;overflow:auto}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel,#fff);border-top:1px solid var(--line);padding:.75rem 1rem;display:flex;justify-content:center;z-index:5}
 .bar[hidden]{display:none}
 .bar>div{max-width:1000px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
@@ -98,9 +107,9 @@ dialog::backdrop{background:rgba(10,10,20,.45)}
   </div>
   <div class="herr">
     <input id="q" type="search" placeholder="Buscar en nombre, siguiente paso o notas…" autocomplete="off">
-    <select id="f-identidad" aria-label="Identidad"></select>
+    <select id="f-identidad" aria-label="Rama"></select>
     <select id="f-prioridad" aria-label="Prioridad"></select>
-    <select id="agrupar" aria-label="Agrupar por"><option value="grupo">Por grupo</option><option value="estado">Por estado</option><option value="prioridad">Por prioridad</option><option value="identidad">Por identidad</option></select>
+    <select id="agrupar" aria-label="Agrupar por"><option value="grupo">Por grupo</option><option value="estado">Por estado</option><option value="prioridad">Por prioridad</option><option value="identidad">Por rama</option></select>
   </div>
   <div class="resumen" id="resumen" role="toolbar" aria-label="Filtrar por estado"></div>
   <div id="lista"></div>
@@ -112,8 +121,7 @@ dialog::backdrop{background:rgba(10,10,20,.45)}
   <h3 id="d-titulo">Proyecto</h3>
   <label>Nombre<input name="nombre" required></label>
   <div class="dos">
-    <label>Grupo<select name="grupo"></select></label>
-    <label>Identidad<select name="identidad"></select></label>
+    <label style="grid-column:1/-1">Rama y grupo<select name="grupo"></select></label>
     <label>Estado<select name="estado"></select></label>
     <label>Prioridad<select name="prioridad"></select></label>
   </div>
@@ -140,7 +148,8 @@ const REPO = "youniverseslab/projects", BRANCH = "main", FILE = "proyectos.json"
 const API = "https://api.github.com/repos/" + REPO + "/contents/", SKEY = "yv-projects-token";
 const ESTADOS = [["idea", "Idea"], ["desarrollo", "En desarrollo"], ["pulir", "Pulir"], ["estable", "Estable"], ["pausado", "En pausa"]];
 const PRIORIDADES = [["alta", "Alta"], ["media", "Media"], ["baja", "Baja"]];
-const IDENTIDADES = [["lab", "Lab"], ["yiouyi", "yiouyi"], ["diosdepiloto", "diosdepiloto"]];
+const IDENTIDADES = [["lab", "YOUNIVERSES Lab"], ["diosdepiloto", "diosdepiloto"], ["yiouyi", "yiouyi"], ["otros", "Otros"]];
+const ramaDe = (gid) => ((data.grupos.find((g) => g.id === gid) || {}).rama) || "lab";
 const nombreDe = (lista, v) => (lista.find((x) => x[0] === v) || [v, v])[1];
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -173,30 +182,38 @@ function tarjeta(p) {
   return `<div class="tj" role="button" tabindex="0" data-i="${i}">
     <span class="fila"><span class="pri pri-${esc(p.prioridad)}" title="Prioridad ${esc(nombreDe(PRIORIDADES, p.prioridad))}"></span><b>${esc(p.nombre)}</b><span class="est est-${esc(p.estado)}">${esc(nombreDe(ESTADOS, p.estado))}</span></span>
     ${p.siguiente && p.siguiente !== "—" ? `<span class="sig">${esc(p.siguiente)}</span>` : ""}
-    <span class="fila"><span class="ide">${esc(nombreDe(IDENTIDADES, p.identidad))}</span><span class="donde">${esc(p.donde)}</span>${url ? `<a class="ir" href="${esc(url)}" target="_blank" rel="noopener" title="Abrir ${esc(url)}">Abrir ↗</a>` : ""}</span>
+    <span class="fila"><span class="ide">${esc(p.identidad === "lab" ? "Lab" : nombreDe(IDENTIDADES, p.identidad))}</span><span class="donde">${esc(p.donde)}</span>${url ? `<a class="ir" href="${esc(url)}" target="_blank" rel="noopener" title="Abrir ${esc(url)}">Abrir ↗</a>` : ""}</span>
   </div>`;
 }
 function pintar() {
-  selector("#f-identidad", "identidad", IDENTIDADES, "Identidad");
+  selector("#f-identidad", "identidad", IDENTIDADES, "Rama");
   selector("#f-prioridad", "prioridad", PRIORIDADES, "Prioridad");
   $("#agrupar").value = vista.agrupar;
   const ps = data.proyectos;
-  const cuenta = (k, v) => ps.filter((p) => p[k] === v).length;
+  const base = filtros.identidad ? ps.filter((p) => p.identidad === filtros.identidad) : ps;
+  const cuenta = (k, v) => base.filter((p) => p[k] === v).length;
   const bt = (clave, v, n, l) => `<button type="button" class="${filtros[clave] === v ? "on" : ""}" data-f="${clave}" data-v="${v}" aria-pressed="${filtros[clave] === v}"><b>${n}</b>${l}</button>`;
-  $("#resumen").innerHTML = bt("estado", "", ps.length, "todos") + ESTADOS.map(([v, l]) => bt("estado", v, cuenta("estado", v), l.toLowerCase())).join("")
+  $("#resumen").innerHTML = bt("estado", "", base.length, "todos") + ESTADOS.map(([v, l]) => bt("estado", v, cuenta("estado", v), l.toLowerCase())).join("")
     + '<span class="sep"></span>' + bt("prioridad", "alta", cuenta("prioridad", "alta"), "prioridad alta");
   const q = vista.q.toLowerCase();
   const vis = ps.filter((p) => Object.entries(filtros).every(([k, v]) => !v || p[k] === v) &&
     (!q || [p.nombre, p.siguiente, p.notas, p.donde].join(" ").toLowerCase().includes(q)));
-  let grupos;
-  if (vista.agrupar === "grupo") grupos = [...data.grupos.map((g) => [g.id, g.nombre]), ["", "Sin grupo"]].map(([id, n]) => [n, vis.filter((p) => (p.grupo || "") === id || (!id && !data.grupos.some((g) => g.id === p.grupo)))]);
-  else {
+  const seccion = (n, xs) => `<section class="grupo"><h2>${esc(n)} <small>${xs.length}</small></h2><div class="tarjetas">${xs.map(tarjeta).join("")}</div></section>`;
+  let html = "";
+  if (vista.agrupar === "grupo") {
+    for (const [r, rn] of IDENTIDADES) {
+      const deRama = vis.filter((p) => ramaDe(p.grupo) === r || (!data.grupos.some((g) => g.id === p.grupo) && (p.identidad || "lab") === r));
+      if (!deRama.length) continue;
+      const subs = data.grupos.filter((g) => (g.rama || "lab") === r).map((g) => [g.nombre, deRama.filter((p) => p.grupo === g.id)]);
+      const sueltos = deRama.filter((p) => !data.grupos.some((g) => g.id === p.grupo));
+      if (sueltos.length) subs.push(["Sin grupo", sueltos]);
+      html += `<section class="rama"><h2>${esc(rn)} <small>${deRama.length}</small></h2>${subs.filter(([, xs]) => xs.length).map(([n, xs]) => seccion(n, xs)).join("")}</section>`;
+    }
+  } else {
     const lista = { estado: ESTADOS, prioridad: PRIORIDADES, identidad: IDENTIDADES }[vista.agrupar];
-    grupos = lista.map(([v, l]) => [l, vis.filter((p) => p[vista.agrupar] === v)]);
+    html = lista.map(([v, l]) => [l, vis.filter((p) => p[vista.agrupar] === v)]).filter(([, xs]) => xs.length).map(([n, xs]) => seccion(n, xs)).join("");
   }
-  grupos = grupos.filter(([, xs]) => xs.length);
-  $("#lista").innerHTML = grupos.length ? grupos.map(([n, xs]) => `<section class="grupo"><h2>${esc(n)} <small>${xs.length}</small></h2><div class="tarjetas">${xs.map(tarjeta).join("")}</div></section>`).join("")
-    : '<p class="vacio">No hay proyectos con estos filtros.</p>';
+  $("#lista").innerHTML = html || '<p class="vacio">No hay proyectos con estos filtros.</p>';
 }
 
 /* --- editar un proyecto --- */
@@ -206,13 +223,14 @@ function abrir(i) {
   editando = i; const p = data.proyectos[i];
   $("#d-titulo").textContent = p.nombre || "Proyecto nuevo";
   fp.nombre.value = p.nombre || ""; fp.siguiente.value = p.siguiente || ""; fp.donde.value = p.donde || ""; fp.url.value = p.url || ""; fp.notas.value = p.notas || "";
-  fp.grupo.innerHTML = opciones(data.grupos.map((g) => [g.id, g.nombre]), p.grupo);
-  fp.identidad.innerHTML = opciones(IDENTIDADES, p.identidad); fp.estado.innerHTML = opciones(ESTADOS, p.estado); fp.prioridad.innerHTML = opciones(PRIORIDADES, p.prioridad);
+  fp.grupo.innerHTML = IDENTIDADES.map(([r, rn]) => { const gs = data.grupos.filter((g) => (g.rama || "lab") === r); return gs.length ? `<optgroup label="${esc(rn)}">${opciones(gs.map((g) => [g.id, g.nombre]), p.grupo)}</optgroup>` : ""; }).join("");
+  fp.estado.innerHTML = opciones(ESTADOS, p.estado); fp.prioridad.innerHTML = opciones(PRIORIDADES, p.prioridad);
   $("#d-proy").showModal();
 }
 fp.addEventListener("submit", () => {
   const p = data.proyectos[editando], antes = JSON.stringify(p);
-  for (const k of ["nombre", "grupo", "identidad", "estado", "prioridad", "siguiente", "donde", "url", "notas"]) p[k] = fp[k].value.trim();
+  for (const k of ["nombre", "grupo", "estado", "prioridad", "siguiente", "donde", "url", "notas"]) p[k] = fp[k].value.trim();
+  p.identidad = ramaDe(p.grupo);
   if (JSON.stringify(p) !== antes) p.actualizado = hoy();
   delete p._nuevo;
 });
@@ -234,25 +252,29 @@ document.querySelectorAll("[data-mov]").forEach((b) => b.addEventListener("click
   ps.splice(editando, 1); ps.splice(j, 0, p); editando = j; pintar(); cambiado();
 }));
 $("#b-nuevo").addEventListener("click", () => {
-  const g = vista.agrupar === "grupo" && data.grupos[0] ? data.grupos[0].id : (data.grupos[0] || {}).id || "";
-  data.proyectos.unshift({ id: "p-" + Date.now().toString(36), nombre: "", grupo: g, identidad: "lab", estado: "idea", prioridad: "media", donde: "", url: "", siguiente: "", notas: "", actualizado: hoy(), _nuevo: true });
+  const g = ((filtros.identidad && data.grupos.find((x) => (x.rama || "lab") === filtros.identidad)) || data.grupos[0] || {}).id || "";
+  data.proyectos.unshift({ id: "p-" + Date.now().toString(36), nombre: "", grupo: g, identidad: ramaDe(g), estado: "idea", prioridad: "media", donde: "", url: "", siguiente: "", notas: "", actualizado: hoy(), _nuevo: true });
   abrir(0); fp.nombre.focus();
 });
 
 /* --- grupos --- */
 function pintarGrupos() {
-  $("#gr-lista").innerHTML = data.grupos.map((g, i) => {
-    const n = data.proyectos.filter((p) => p.grupo === g.id).length;
-    return `<div class="gr-fila"><input value="${esc(g.nombre)}" data-g="${i}" aria-label="Nombre del grupo"><button class="btn" type="button" data-gm="-1" data-g="${i}" aria-label="Subir">↑</button><button class="btn" type="button" data-gm="1" data-g="${i}" aria-label="Bajar">↓</button><button class="btn del" type="button" data-gb="${i}" ${n ? `disabled title="Tiene ${n} proyectos"` : ""}>Borrar</button></div>`;
+  $("#gr-lista").innerHTML = IDENTIDADES.map(([r, rn]) => {
+    const filas = data.grupos.map((g, i) => [g, i]).filter(([g]) => (g.rama || "lab") === r).map(([g, i]) => {
+      const n = data.proyectos.filter((p) => p.grupo === g.id).length;
+      return `<div class="gr-fila"><input value="${esc(g.nombre)}" data-g="${i}" aria-label="Nombre del grupo"><select data-gr="${i}" aria-label="Rama">${opciones(IDENTIDADES.map(([v, l]) => [v, v === "lab" ? "Lab" : l]), g.rama || "lab")}</select><button class="btn" type="button" data-gm="-1" data-g="${i}" aria-label="Subir">↑</button><button class="btn" type="button" data-gm="1" data-g="${i}" aria-label="Bajar">↓</button><button class="btn del" type="button" data-gb="${i}" ${n ? `disabled title="Tiene ${n} proyectos"` : ""}>Borrar</button></div>`;
+    }).join("");
+    return `<h4 class="gr-rama">${esc(rn)}</h4>${filas || '<p class="vacio" style="padding:.2rem 0 .6rem">Sin grupos</p>'}`;
   }).join("");
 }
 $("#b-grupos").addEventListener("click", () => { pintarGrupos(); $("#d-grupos").showModal(); });
 $("#gr-hecho").addEventListener("click", () => { $("#d-grupos").close(); pintar(); cambiado(); });
-$("#gr-nuevo").addEventListener("click", () => { data.grupos.push({ id: "g-" + Date.now().toString(36), nombre: "Grupo nuevo" }); pintarGrupos(); cambiado(); });
+$("#gr-nuevo").addEventListener("click", () => { data.grupos.push({ id: "g-" + Date.now().toString(36), nombre: "Grupo nuevo", rama: filtros.identidad || "lab" }); pintarGrupos(); cambiado(); });
+$("#gr-lista").addEventListener("change", (e) => { const i = e.target.dataset.gr; if (i == null) return; const g = data.grupos[+i]; g.rama = e.target.value; data.proyectos.forEach((p) => { if (p.grupo === g.id) p.identidad = g.rama; }); pintarGrupos(); cambiado(); });
 $("#gr-lista").addEventListener("input", (e) => { const i = e.target.dataset.g; if (i != null) { data.grupos[+i].nombre = e.target.value; cambiado(); } });
 $("#gr-lista").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return; const gs = data.grupos;
-  if (b.dataset.gm) { const i = +b.dataset.g, j = i + +b.dataset.gm; if (j >= 0 && j < gs.length) [gs[i], gs[j]] = [gs[j], gs[i]]; }
+  if (b.dataset.gm) { const i = +b.dataset.g, d = +b.dataset.gm, r = gs[i].rama || "lab"; let j = i + d; while (j >= 0 && j < gs.length && (gs[j].rama || "lab") !== r) j += d; if (j >= 0 && j < gs.length) [gs[i], gs[j]] = [gs[j], gs[i]]; }
   if (b.dataset.gb) gs.splice(+b.dataset.gb, 1);
   pintarGrupos(); cambiado();
 });
@@ -291,7 +313,7 @@ async function empezar() {
     // 404: o el archivo aún no existe, o la clave no ve el repositorio
     const r = await fetch("https://api.github.com/repos/" + REPO, { headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } }).catch(() => null);
     if (!r || !r.ok) { salir("Esa clave no tiene acceso al repositorio projects."); return; }
-    sha = null; data = { version: 1, actualizado: hoy(), grupos: [{ id: "general", nombre: "General" }], proyectos: [] };
+    sha = null; data = { version: 1, actualizado: hoy(), grupos: [{ id: "general", nombre: "General", rama: "lab" }], proyectos: [] };
   }
   data.grupos = data.grupos || []; data.proyectos = data.proyectos || [];
   guardado = JSON.stringify(data); pintar(); cambiado();
