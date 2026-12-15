@@ -148,7 +148,7 @@ const REPO = "youniverseslab/projects", BRANCH = "main", FILE = "proyectos.json"
 const API = "https://api.github.com/repos/" + REPO + "/contents/", SKEY = "yv-projects-token";
 const ESTADOS = [["idea", "Idea"], ["desarrollo", "En desarrollo"], ["pulir", "Pulir"], ["estable", "Estable"], ["pausado", "En pausa"]];
 const PRIORIDADES = [["alta", "Alta"], ["media", "Media"], ["baja", "Baja"]];
-const IDENTIDADES = [["lab", "YOUNIVERSES Lab"], ["diosdepiloto", "diosdepiloto"], ["yiouyi", "yiouyi"], ["otros", "Otros"]];
+const IDENTIDADES = [["lab", "YOUNIVERSES Lab"], ["diosdepiloto", "diosdepiloto Dev"], ["yiouyi", "yiouyi"], ["otros", "Otros"]];
 const ramaDe = (gid) => ((data.grupos.find((g) => g.id === gid) || {}).rama) || "lab";
 const nombreDe = (lista, v) => (lista.find((x) => x[0] === v) || [v, v])[1];
 const $ = (s) => document.querySelector(s);
