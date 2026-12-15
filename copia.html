@@ -44,18 +44,24 @@
     <section class="cp">
       <div class="card">
         <h2><span class="es">1. Hacer una copia</span><span class="en">1. Make a backup</span></h2>
-        <p class="muted"><span class="es">Esto es lo que hay guardado ahora en este navegador. Desmarca lo que no quieras llevarte (las grabaciones o los samples pueden ocupar mucho).</span><span class="en">This is what's saved in this browser right now. Untick anything you don't want to take (recordings or samples can be large).</span></p>
+        <p class="muted"><span class="es">Todas las apps del Lab y lo que guarda cada una en este navegador. Desmarca lo que no quieras llevarte (las grabaciones o los samples pueden ocupar mucho).</span><span class="en">Every Lab app and what each one keeps in this browser. Untick anything you don't want to take (recordings or samples can be large).</span></p>
+        <p id="cp-ultima" class="muted small"></p>
         <div id="cp-lista" class="cp-lista"></div>
         <p><button type="button" class="button" id="cp-exportar" disabled><span class="es">⬇ Descargar copia</span><span class="en">⬇ Download backup</span></button></p>
         <p id="cp-estado" class="muted" role="status"></p>
       </div>
       <div class="card">
         <h2><span class="es">2. Restaurar una copia</span><span class="en">2. Restore a backup</span></h2>
-        <p class="muted"><span class="es">Elige el archivo de copia. Sustituye lo que tengan ahora esas apps en este navegador.</span><span class="en">Choose the backup file. It replaces what those apps have now in this browser.</span></p>
+        <p class="muted"><span class="es">Elige el archivo de copia y después qué apps quieres recuperar. Lo que tengan ahora esas apps en este navegador se sustituye.</span><span class="en">Choose the backup file, then which apps to bring back. What those apps have now in this browser is replaced.</span></p>
         <p><label class="button alt"><span class="es">⬆ Elegir archivo de copia</span><span class="en">⬆ Choose backup file</span><input type="file" id="cp-archivo" accept="application/json,.json" hidden></label></p>
+        <div id="cp-rest" hidden>
+          <p id="cp-rest-fecha" class="muted"></p>
+          <div id="cp-rest-lista" class="cp-lista"></div>
+          <p><button type="button" class="button" id="cp-restaurar"><span class="es">Restaurar lo elegido</span><span class="en">Restore selected</span></button> <button type="button" class="button alt" id="cp-cancelar"><span class="es">Cancelar</span><span class="en">Cancel</span></button></p>
+        </div>
         <p id="cp-estado2" class="muted" role="status"></p>
       </div>
-      <p class="muted small"><span class="es">La copia se hace y se restaura en tu dispositivo: no se envía a ningún sitio. Contiene tus datos personales de las apps, así que guárdala con cuidado.</span><span class="en">The backup is made and restored on your device: it isn't sent anywhere. It contains your personal app data, so keep it safe.</span></p>
+      <p class="muted small"><span class="es">La copia se hace y se restaura en tu dispositivo: no se envía a ningún sitio. Contiene tus datos personales de las apps, así que guárdala con cuidado. Copa a Copa vive en otra dirección (diosdepiloto) y no entra en esta copia.</span><span class="en">The backup is made and restored on your device: it isn't sent anywhere. It contains your personal app data, so keep it safe. Copa a Copa lives at another address (diosdepiloto) and isn't part of this backup.</span></p>
     </section>
   </main>
   <footer>
