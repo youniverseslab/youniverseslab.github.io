@@ -73,7 +73,7 @@
       "imagen": "img/catalogo/bus.jpg",
       "por": "",
       "repo": "youniverseslab/bus",
-      "visible": false,
+      "visible": true,
       "destacado": false
     },
     {
@@ -88,7 +88,7 @@
       "imagen": "img/catalogo/rec.jpg",
       "por": "",
       "repo": "youniverseslab/rec",
-      "visible": false,
+      "visible": true,
       "destacado": false
     },
     {
@@ -103,7 +103,7 @@
       "imagen": "img/catalogo/tallerdepixeles.jpg",
       "por": "",
       "repo": "youniverseslab/tallerdepixeles",
-      "visible": false,
+      "visible": true,
       "destacado": false
     },
     {
@@ -128,12 +128,12 @@
       "descripcion": "Edita tus fotos con estilos, capas y ajustes.",
       "descripcion_en": "Edit your photos with styles, layers and adjustments.",
       "tipo": "web",
-      "estado": "desarrollo",
+      "estado": "beta",
       "url": "/revela",
       "imagen": "img/catalogo/revela.jpg",
       "por": "",
       "repo": "youniverseslab/revela",
-      "visible": false,
+      "visible": true,
       "destacado": false
     },
     {
@@ -143,12 +143,12 @@
       "descripcion": "Importa tus libros y léelos como en una biblioteca.",
       "descripcion_en": "Import your books and read them as if in a library.",
       "tipo": "app",
-      "estado": "desarrollo",
+      "estado": "beta",
       "url": "/saladelectura",
       "imagen": "img/catalogo/saladelectura.jpg",
       "por": "",
       "repo": "youniverseslab/saladelectura",
-      "visible": false,
+      "visible": true,
       "destacado": false
     },
     {
@@ -158,12 +158,12 @@
       "descripcion": "Diario, novelas y listas en una máquina de escribir.",
       "descripcion_en": "Diary, novels and lists on a typewriter.",
       "tipo": "app",
-      "estado": "desarrollo",
+      "estado": "beta",
       "url": "/escribiendomihistoria",
       "imagen": "img/catalogo/escribiendomihistoria.jpg",
       "por": "",
       "repo": "youniverseslab/escribiendomihistoria",
-      "visible": false,
+      "visible": true,
       "destacado": false
     }
   ]
