@@ -6,6 +6,7 @@ Las demás apps del Lab viven en sus propios repositorios y se publican en su ru
 ## Cómo se edita
 
 - **Cabecera y pie de todas las páginas:** `plantillas/cabecera.html` y `plantillas/pie.html`. Después, `node scripts/paginas.mjs` los copia a todas las páginas y rehace `sitemap.xml`.
+- **Kit común de las apps** (colores, modo claro/oscuro, idioma y cabecera pequeña con vuelta al Lab): `kit/`. Cómo usarlo en `kit/README.md`.
 - **Catálogo:** desde `/admin` (o editando `catalogo.json`). Las imágenes van en `img/catalogo/`.
 - **Comprobaciones:** `node scripts/comprobar.mjs` revisa enlaces rotos, JSON, errores de sintaxis y que las cabeceras estén al día. GitHub lo ejecuta solo en cada subida.
 

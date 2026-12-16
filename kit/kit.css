@@ -1,0 +1,53 @@
+/* Kit común de YOUNIVERSES Lab: colores, modo claro/oscuro, idioma y cabecera pequeña con vuelta al Lab.
+   Todo va con el prefijo yv- para no chocar con los estilos de cada app. Cómo usarlo: /kit/README.md */
+
+/* ---------- colores (los mismos de la web principal) ---------- */
+:root {
+  --yv-ink: #12131F; --yv-muted: #6B6C7B; --yv-violet: #6C5CE7; --yv-line: #E7E6F0;
+  --yv-soft: #F6F5FC; --yv-panel: #FFFFFF; --yv-bg: #FFFFFF;
+  --yv-font: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --yv-cabecera-alto: 40px;
+}
+html[data-theme="dark"] {
+  --yv-ink: #ECEBF5; --yv-muted: #A4A3B8; --yv-violet: #8B7DFF; --yv-line: #2B2C40;
+  --yv-soft: #171826; --yv-panel: #151624; --yv-bg: #0E0F18;
+}
+
+/* ---------- textos en dos idiomas: <span class="yv-es">…</span><span class="yv-en">…</span> ---------- */
+html:not([data-lang="en"]) .yv-en, html[data-lang="en"] .yv-es { display: none !important; }
+
+/* ---------- cabecera pequeña ---------- */
+[data-yv-cabecera] { display: block; }
+.yv-cabecera {
+  box-sizing: border-box; height: var(--yv-cabecera-alto); display: flex; align-items: center; gap: 8px;
+  padding: 0 10px 0 6px; background: var(--yv-panel); color: var(--yv-ink); border-bottom: 1px solid var(--yv-line);
+  font: 500 13px/1 var(--yv-font); -webkit-font-smoothing: antialiased;
+}
+.yv-cabecera * { box-sizing: border-box; }
+.yv-cabecera a.yv-vuelta {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px 0 5px; border-radius: 99px;
+  color: var(--yv-ink); text-decoration: none; white-space: nowrap;
+}
+.yv-cabecera a.yv-vuelta:hover { background: var(--yv-soft); }
+.yv-cabecera .yv-flecha { width: 14px; height: 14px; flex: none; color: var(--yv-muted); }
+.yv-cabecera .yv-simbolo { width: 24px; height: 24px; flex: none; display: block; color: var(--yv-ink); }
+.yv-cabecera .yv-lab b { font-weight: 700; letter-spacing: .01em; }
+.yv-cabecera .yv-barra { color: var(--yv-line); font-size: 18px; font-weight: 300; }
+.yv-cabecera .yv-app { color: var(--yv-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.yv-cabecera .yv-hueco { flex: 1; }
+.yv-cabecera button { font: inherit; color: inherit; cursor: pointer; }
+.yv-cabecera .yv-tema {
+  width: 32px; height: 26px; border-radius: 99px; border: 1px solid var(--yv-line); background: transparent;
+  display: inline-grid; place-items: center; font-size: 14px; line-height: 1; padding: 0;
+}
+.yv-cabecera .yv-tema:hover { border-color: var(--yv-violet); }
+.yv-cabecera .yv-tema .yv-claro, html[data-theme="dark"] .yv-cabecera .yv-tema .yv-oscuro { display: none; }
+html[data-theme="dark"] .yv-cabecera .yv-tema .yv-claro { display: inline; }
+.yv-cabecera .yv-idioma { display: inline-flex; border: 1px solid var(--yv-line); border-radius: 99px; overflow: hidden; }
+.yv-cabecera .yv-idioma button {
+  border: 0; background: none; padding: 0 8px; height: 24px; font-size: 11px; font-weight: 700; letter-spacing: .03em; color: var(--yv-muted);
+}
+html:not([data-lang="en"]) .yv-cabecera [data-yv-idioma="es"], html[data-lang="en"] .yv-cabecera [data-yv-idioma="en"] { background: var(--yv-violet); color: #fff; }
+.yv-cabecera :focus-visible { outline: 2px solid var(--yv-violet); outline-offset: 2px; }
+@media (max-width: 420px) { .yv-cabecera .yv-lab { display: none; } }
+@media (prefers-reduced-motion: reduce) { .yv-cabecera * { transition: none !important; } }
