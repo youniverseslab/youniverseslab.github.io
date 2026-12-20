@@ -42,6 +42,9 @@
   };
   document.addEventListener("click", (e) => { if (e.target.closest(".install, [data-install]")) window.yvInstall(); });
 
+  // ---------- dibujos de cabecera: quietos si se pide menos movimiento (las órbitas usan animación SVG) ----------
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) addEventListener("DOMContentLoaded", () => document.querySelectorAll("svg.ilus").forEach((s) => s.pauseAnimations && s.pauseAnimations()));
+
   // ---------- funcionar sin conexión ----------
   if ("serviceWorker" in navigator && location.protocol === "https:" && window.self === window.top) {
     addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
