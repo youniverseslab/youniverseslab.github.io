@@ -4,9 +4,9 @@
   const en = () => d.getAttribute("data-lang") === "en";
   const T = {
     tipo: { web: ["Herramienta web", "Web tool"], app: ["App", "App"], programa: ["Programa", "Program"], audio: ["Audio", "Audio"] },
-    estado: { estable: ["Estable", "Stable"], beta: ["Beta", "Beta"], desarrollo: ["En desarrollo", "In development"], idea: ["Idea", "Idea"], pausado: ["En pausa", "Paused"] },
+    estado: { estable: ["Estable", "Stable"], beta: ["Beta", "Beta"], revision: ["En revisión", "Under review"], desarrollo: ["En desarrollo", "In development"], idea: ["Idea", "Idea"], pausado: ["En pausa", "Paused"] },
   };
-  const ORDEN = { estable: 0, beta: 1, desarrollo: 2, idea: 3, pausado: 4 };
+  const ORDEN = { estable: 0, beta: 1, revision: 2, desarrollo: 3, idea: 4, pausado: 5 };
   const t = (grupo, k) => (T[grupo][k] || [k, k])[en() ? 1 : 0];
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   let todos = [], fechas = {};

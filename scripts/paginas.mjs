@@ -1,9 +1,11 @@
-// Mantiene iguales la cabecera y el pie de todas las páginas, y rehace el mapa del sitio.
+// Mantiene iguales la cabecera y el pie de todas las páginas, escribe en la portada las apps elegidas en el catálogo
+// (campo «portada» de catalogo.json, con portada.js) y rehace el mapa del sitio.
 //   node scripts/paginas.mjs          → aplica los cambios
 //   node scripts/paginas.mjs --check  → solo comprueba (falla si algo no está al día); lo usa GitHub en cada subida
 // La cabecera y el pie se editan en plantillas/cabecera.html y plantillas/pie.html.
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import vm from "node:vm";
 
 const RAIZ = new URL("..", import.meta.url).pathname;
 const SITIO = "https://youniverseslab.github.io";
@@ -67,6 +69,18 @@ for (const f of todas) {
   let nuevo = html.replace(/<header class="top">[\s\S]*?<\/header>/, cabeceraPara(f, html));
   nuevo = nuevo.replace(/<footer>[\s\S]*?<\/footer>/, PIE);
   escribir(f, nuevo);
+}
+
+// ---------- apps de la portada (desde catalogo.json, con portada.js) ----------
+{
+  const caja = { };
+  vm.runInNewContext(readFileSync(join(RAIZ, "portada.js"), "utf8"), caja);
+  const { proyectos } = JSON.parse(readFileSync(join(RAIZ, "catalogo.json"), "utf8"));
+  const dentro = caja.yvPortada.html(proyectos);
+  const bloque = `<!-- portada-apps: se rehace sola desde catalogo.json (node scripts/paginas.mjs) -->\n      <div id="portada-apps" data-firma="${caja.yvPortada.firma(dentro)}">${dentro}</div>\n      <!-- /portada-apps -->`;
+  const html = readFileSync(join(RAIZ, "index.html"), "utf8");
+  if (!/<!-- portada-apps[\s\S]*?<!-- \/portada-apps -->/.test(html)) { console.log("index.html no tiene el hueco de las apps de la portada"); process.exit(1); }
+  escribir("index.html", html.replace(/<!-- portada-apps[\s\S]*?<!-- \/portada-apps -->/, () => bloque));
 }
 
 // ---------- mapa del sitio ----------

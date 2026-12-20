@@ -1,5 +1,7 @@
 # Comprueba la web en cada subida: enlaces rotos, errores de sintaxis y cabeceras al día.
 # Si algo falla, GitHub lo marca con una ✗ roja en la subida y te avisa por correo.
+# Antes, si el catálogo cambió (por ejemplo, al guardar desde /admin), rehace las apps de la portada
+# en index.html y sube ese cambio, para que la portada escrita coincida siempre con el catálogo.
 name: Comprobar la web
 
 on:
@@ -9,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   comprobar:
@@ -19,4 +21,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Portada al día con el catálogo
+        if: github.event_name != 'pull_request'
+        run: |
+          node scripts/paginas.mjs
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Portada al día con el catálogo"
+            git push
+          fi
       - run: node scripts/comprobar.mjs

@@ -56,7 +56,7 @@ body{padding-bottom:90px}
     <h1>Catálogo</h1>
     <div class="p-acc"><a class="btn" href="/catalogo" target="_blank" rel="noopener">Ver catálogo ↗</a><button class="btn" id="b-nuevo" type="button">+ Añadir proyecto</button><button class="btn" id="b-salir" type="button">Salir</button></div>
   </div>
-  <p class="muted" style="margin-top:-.4rem">Solo se muestran en la web los proyectos marcados como <b>visibles</b>. «Destacado» los pone primero.</p>
+  <p class="muted" style="margin-top:-.4rem">Solo se muestran en la web los proyectos marcados como <b>visibles</b>. «Destacado» los pone primero en el catálogo. «En la portada» elige si salen en la página de inicio (en grande arriba o en la lista de debajo), en el mismo orden que aquí: usa ↑ y ↓ para cambiarlo.</p>
   <div id="lista"></div>
 </main>
 <div class="bar" id="v-bar" hidden><div><span id="estado">Todo guardado</span><button class="btn prim" id="b-guardar" type="button" disabled>Guardar cambios</button></div></div>
@@ -66,7 +66,8 @@ body{padding-bottom:90px}
 const REPO = "youniverseslab/youniverseslab.github.io", BRANCH = "main", FILE = "catalogo.json";
 const API = "https://api.github.com/repos/" + REPO + "/contents/", SKEY = "yv-admin-token";
 const TIPOS = [["web","Herramienta web"],["app","App"],["programa","Programa"],["audio","Audio"]];
-const ESTADOS = [["estable","Estable"],["beta","Beta"],["desarrollo","En desarrollo"],["idea","Idea"],["pausado","En pausa"]];
+const ESTADOS = [["estable","Estable"],["beta","Beta"],["revision","En revisión"],["desarrollo","En desarrollo"],["idea","Idea"],["pausado","En pausa"]];
+const PORTADA = [["no","No"],["grande","Grande (arriba, con captura)"],["lista","En la lista"]];
 const $ = (s) => document.querySelector(s);
 let token = null, sha = null, data = null, guardado = "", previews = {};
 try { token = localStorage.getItem(SKEY); } catch {}
@@ -98,12 +99,14 @@ function pintar() {
         <button type="button" class="del" data-acc="borrar" data-i="${i}">Borrar</button></div></div>
       <div class="p-grid">${txt("nombre", "Nombre")}${txt("nombre_en", "Nombre en inglés")}${area("descripcion", "Descripción")}${area("descripcion_en", "Descripción en inglés")}
         <label>Tipo${sel("tipo", TIPOS)}</label><label>Estado${sel("estado", ESTADOS)}</label>
+        <label>En la portada${sel("portada", PORTADA)}</label><span></span>
+        ${p.portada === "grande" ? txt("accion", "Texto del botón en la portada (p. ej. Empezar a editar)") + txt("accion_en", "Texto del botón en inglés") : ""}
         ${txt("url", "Dirección (p. ej. /bus o https://…)")}${txt("por", "Por (alias, opcional)")}${txt("repo", "Repositorio (para la fecha, p. ej. youniverseslab/bus)")}${txt("id", "Identificador")}</div>
       <div class="p-checks"><label><input type="checkbox" data-i="${i}" data-k="visible"${p.visible ? " checked" : ""}> Visible en la web</label><label><input type="checkbox" data-i="${i}" data-k="destacado"${p.destacado ? " checked" : ""}> Destacado</label></div>
     </section>`;
   }).join("");
 }
-document.addEventListener("input", (e) => { const el = e.target; if (!el.dataset.k) return; const p = data.proyectos[+el.dataset.i]; p[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value; if (el.type === "checkbox") pintar(); cambiado(); });
+document.addEventListener("input", (e) => { const el = e.target; if (!el.dataset.k) return; const p = data.proyectos[+el.dataset.i]; p[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value; if (el.type === "checkbox" || el.dataset.k === "portada") pintar(); cambiado(); });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-acc]"); if (!b) return; const i = +b.dataset.i, ps = data.proyectos;
   if (b.dataset.acc === "arriba" && i > 0) [ps[i - 1], ps[i]] = [ps[i], ps[i - 1]];
@@ -124,7 +127,7 @@ document.addEventListener("change", async (e) => {
     previews[path] = URL.createObjectURL(blob); p.imagen = path; pintar(); cambiado(); estado("Imagen subida. Recuerda guardar.");
   } catch (err) { estado("No se pudo subir la imagen: " + err.message); }
 });
-$("#b-nuevo").addEventListener("click", () => { data.proyectos.unshift({ id: "nuevo-" + Date.now().toString(36), nombre: "Proyecto nuevo", nombre_en: "", descripcion: "", descripcion_en: "", tipo: "web", estado: "desarrollo", url: "", imagen: "", por: "", repo: "", visible: false, destacado: false }); pintar(); cambiado(); scrollTo(0, 0); });
+$("#b-nuevo").addEventListener("click", () => { data.proyectos.unshift({ id: "nuevo-" + Date.now().toString(36), nombre: "Proyecto nuevo", nombre_en: "", descripcion: "", descripcion_en: "", tipo: "web", estado: "desarrollo", url: "", imagen: "", por: "", repo: "", visible: false, destacado: false, portada: "no" }); pintar(); cambiado(); scrollTo(0, 0); });
 $("#b-guardar").addEventListener("click", async () => {
   const b = $("#b-guardar"); b.disabled = true; estado("Guardando…");
   try { const j = await gh("PUT", FILE, { message: "Admin: actualiza el catálogo", content: b64(JSON.stringify(data, null, 2) + "\n"), sha, branch: BRANCH }); sha = j.content.sha; guardado = JSON.stringify(data); cambiado(); estado("Guardado. Se verá en la web en uno o dos minutos."); }

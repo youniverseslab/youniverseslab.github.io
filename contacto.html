@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es" data-title-es="Contacto y redes · YOUNIVERSES" data-title-en="Contact and social media · YOUNIVERSES">
+<html lang="es" data-title-es="Contacto · YOUNIVERSES" data-title-en="Contact · YOUNIVERSES">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>(function(){var l;try{l=localStorage.getItem("yv-lang")}catch(e){}if(l!=="es"&&l!=="en")l=/^es/i.test(navigator.language||"es")?"es":"en";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l;})();</script>
   <script>(function(){var t;try{t=localStorage.getItem("yv-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);})();</script>
-  <title>Contacto y redes · YOUNIVERSES</title>
-  <meta name="description" content="Escríbenos o síguenos en redes sociales.">
+  <title>Contacto · YOUNIVERSES</title>
+  <meta name="description" content="¿Una duda, una idea o algo que no funciona? Escríbenos: leemos todos los mensajes.">
   
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
@@ -16,8 +16,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="YOUNIVERSES">
-  <meta property="og:title" content="Contacto y redes · YOUNIVERSES">
-  <meta property="og:description" content="Escríbenos o síguenos en redes sociales.">
+  <meta property="og:title" content="Contacto · YOUNIVERSES">
+  <meta property="og:description" content="¿Una duda, una idea o algo que no funciona? Escríbenos: leemos todos los mensajes.">
   <meta property="og:image" content="https://youniverseslab.github.io/img/simbolo-512.png">
   <link rel="stylesheet" href="/estilos.css">
   <script src="/site.js" defer></script>
@@ -37,18 +37,19 @@
   </header>
   <main>
     <section class="hero small">
-      <h1><span class="es">Contacto y <span>redes</span></span><span class="en">Contact and <span>social media</span></span></h1>
+      <h1><span class="es"><span>Contacto</span></span><span class="en"><span>Contact</span></span></h1>
       <p class="lead"><span class="es">¿Una duda, una idea o algo que no funciona? Escríbenos: leemos todos los mensajes.</span><span class="en">A question, an idea or something not working? Write to us: we read every message.</span></p>
     </section>
 
-    <section class="contact-grid">
+    <section class="contact-grid solo">
       <section class="card contact-mail">
         <h2><span class="es">Escríbenos</span><span class="en">Write to us</span></h2>
         <p><span class="es">Mándanos un correo con tu duda, idea o lo que no funciona. Si algo falla, cuéntanos el navegador y el dispositivo que usas: nos ayuda a arreglarlo antes.</span><span class="en">Send us an email with your question, idea or what isn't working. If something breaks, tell us your browser and device: it helps us fix it sooner.</span></p>
         <p><a class="mail" href="mailto:youniverses.info@gmail.com">youniverses.info@gmail.com</a></p>
         <p class="cta"><a class="button" href="mailto:youniverses.info@gmail.com?subject=YOUNIVERSES"><span class="es">✉ Abrir mi correo</span><span class="en">✉ Open my email</span></a></p>
       </section>
-      <div class="contact-side">
+      <!-- Redes sociales: ocultas hasta que existan. Para mostrarlas, quitar «hidden» y poner los enlaces. -->
+      <div class="contact-side" hidden>
         <section class="card">
           <h2><span class="es">Redes sociales</span><span class="en">Social media</span></h2>
           <div class="socials">

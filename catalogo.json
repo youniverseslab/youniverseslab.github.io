@@ -14,7 +14,10 @@
       "por": "",
       "repo": "youniverseslab/youniverseslab.github.io",
       "visible": true,
-      "destacado": true
+      "destacado": true,
+      "portada": "grande",
+      "accion": "Empezar a editar",
+      "accion_en": "Start editing"
     },
     {
       "id": "convertidor",
@@ -29,22 +32,10 @@
       "por": "",
       "repo": "youniverseslab/youniverseslab.github.io",
       "visible": true,
-      "destacado": true
-    },
-    {
-      "id": "programador",
-      "nombre": "Programador de YouTube",
-      "nombre_en": "YouTube scheduler",
-      "descripcion": "Programa de escritorio para Windows: sube y programa tus vídeos y Shorts. Un solo archivo, sin instalar.",
-      "descripcion_en": "Windows desktop app: upload and schedule your videos and Shorts. A single file, no install.",
-      "tipo": "programa",
-      "estado": "beta",
-      "url": "/programador",
-      "imagen": "img/catalogo/programador.jpg",
-      "por": "",
-      "repo": "youniverseslab/programador",
-      "visible": true,
-      "destacado": false
+      "destacado": true,
+      "portada": "grande",
+      "accion": "Abrir el convertidor",
+      "accion_en": "Open the converter"
     },
     {
       "id": "portals",
@@ -59,22 +50,8 @@
       "por": "",
       "repo": "youniverseslab/portals",
       "visible": true,
-      "destacado": false
-    },
-    {
-      "id": "bus",
-      "nombre": "Ruta Verde",
-      "nombre_en": "Ruta Verde",
-      "descripcion": "Bus, tranvía, metro y Cercanías de Sevilla en una sola app.",
-      "descripcion_en": "Seville's buses, tram, metro and commuter trains in a single app.",
-      "tipo": "app",
-      "estado": "estable",
-      "url": "/bus",
-      "imagen": "img/catalogo/bus.jpg",
-      "por": "",
-      "repo": "youniverseslab/bus",
-      "visible": true,
-      "destacado": false
+      "destacado": false,
+      "portada": "lista"
     },
     {
       "id": "rec",
@@ -89,37 +66,8 @@
       "por": "",
       "repo": "youniverseslab/rec",
       "visible": true,
-      "destacado": false
-    },
-    {
-      "id": "tallerdepixeles",
-      "nombre": "Taller de píxeles",
-      "nombre_en": "Pixel workshop",
-      "descripcion": "Dibuja pixel art, anímalo y expórtalo como GIF.",
-      "descripcion_en": "Draw pixel art, animate it and export it as a GIF.",
-      "tipo": "web",
-      "estado": "beta",
-      "url": "/tallerdepixeles",
-      "imagen": "img/catalogo/tallerdepixeles.jpg",
-      "por": "",
-      "repo": "youniverseslab/tallerdepixeles",
-      "visible": true,
-      "destacado": false
-    },
-    {
-      "id": "beats",
-      "nombre": "Fábrica de Beats",
-      "nombre_en": "Beat factory",
-      "descripcion": "Genera beats por género: batería, bajo, acordes, melodía y samples.",
-      "descripcion_en": "Generate beats by genre: drums, bass, chords, melody and samples.",
-      "tipo": "audio",
-      "estado": "desarrollo",
-      "url": "/beats",
-      "imagen": "img/catalogo/beats.jpg",
-      "por": "",
-      "repo": "youniverseslab/beats",
-      "visible": false,
-      "destacado": false
+      "destacado": false,
+      "portada": "lista"
     },
     {
       "id": "revela",
@@ -134,7 +82,56 @@
       "por": "",
       "repo": "youniverseslab/revela",
       "visible": true,
-      "destacado": false
+      "destacado": false,
+      "portada": "lista"
+    },
+    {
+      "id": "tallerdepixeles",
+      "nombre": "Taller de píxeles",
+      "nombre_en": "Pixel workshop",
+      "descripcion": "Dibuja pixel art, anímalo y expórtalo como GIF.",
+      "descripcion_en": "Draw pixel art, animate it and export it as a GIF.",
+      "tipo": "web",
+      "estado": "beta",
+      "url": "/tallerdepixeles",
+      "imagen": "img/catalogo/tallerdepixeles.jpg",
+      "por": "",
+      "repo": "youniverseslab/tallerdepixeles",
+      "visible": true,
+      "destacado": false,
+      "portada": "lista"
+    },
+    {
+      "id": "programador",
+      "nombre": "Programador de YouTube",
+      "nombre_en": "YouTube scheduler",
+      "descripcion": "Programa de escritorio para Windows: sube y programa tus vídeos y Shorts. Disponible cuando YouTube termine su revisión.",
+      "descripcion_en": "Windows desktop app: upload and schedule your videos and Shorts. Available once YouTube finishes its review.",
+      "tipo": "programa",
+      "estado": "revision",
+      "url": "/programador",
+      "imagen": "img/catalogo/programador.jpg",
+      "por": "",
+      "repo": "youniverseslab/programador",
+      "visible": true,
+      "destacado": false,
+      "portada": "no"
+    },
+    {
+      "id": "bus",
+      "nombre": "Ruta Verde",
+      "nombre_en": "Ruta Verde",
+      "descripcion": "Bus, tranvía, metro y Cercanías de Sevilla en una sola app.",
+      "descripcion_en": "Seville's buses, tram, metro and commuter trains in a single app.",
+      "tipo": "app",
+      "estado": "estable",
+      "url": "/bus",
+      "imagen": "img/catalogo/bus.jpg",
+      "por": "",
+      "repo": "youniverseslab/bus",
+      "visible": true,
+      "destacado": false,
+      "portada": "no"
     },
     {
       "id": "saladelectura",
@@ -149,7 +146,8 @@
       "por": "",
       "repo": "youniverseslab/saladelectura",
       "visible": true,
-      "destacado": false
+      "destacado": false,
+      "portada": "no"
     },
     {
       "id": "escribiendomihistoria",
@@ -164,7 +162,40 @@
       "por": "",
       "repo": "youniverseslab/escribiendomihistoria",
       "visible": true,
-      "destacado": false
+      "destacado": false,
+      "portada": "no"
+    },
+    {
+      "id": "beats",
+      "nombre": "Fábrica de Beats",
+      "nombre_en": "Beat factory",
+      "descripcion": "Genera beats por género: batería, bajo, acordes, melodía y samples.",
+      "descripcion_en": "Generate beats by genre: drums, bass, chords, melody and samples.",
+      "tipo": "audio",
+      "estado": "desarrollo",
+      "url": "/beats",
+      "imagen": "img/catalogo/beats.jpg",
+      "por": "",
+      "repo": "youniverseslab/beats",
+      "visible": false,
+      "destacado": false,
+      "portada": "no"
+    },
+    {
+      "id": "projects",
+      "nombre": "PROjects",
+      "nombre_en": "PROjects",
+      "descripcion": "Organiza tus proyectos por ramas y grupos, con tareas, diario e ideas. Funciona sin conexión y tus datos se quedan contigo.",
+      "descripcion_en": "Organize your projects by branches and groups, with tasks, a log and ideas. Works offline and your data stays with you.",
+      "tipo": "app",
+      "estado": "desarrollo",
+      "url": "/projects",
+      "imagen": "",
+      "por": "",
+      "repo": "youniverseslab/projects",
+      "visible": false,
+      "destacado": false,
+      "portada": "no"
     }
   ]
 }
