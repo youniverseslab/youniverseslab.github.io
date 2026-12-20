@@ -29,8 +29,8 @@
   const DB_CONOCIDAS = APPS.flatMap((a) => a.db);
   const ULTIMA = "yv-copia-ultima";
   // PROjects guarda la lista en un repositorio privado de GitHub: si hay clave en este navegador, se trae y se mete en la copia (la clave no).
-  const PJ_REPO = "youniverseslab/projects", PJ_FILE = "proyectos.json";
-  const pjClave = () => { try { return localStorage.getItem("yv-projects-token") || localStorage.getItem("yv-admin-token"); } catch { return null; } };
+  const PJ_REPO = "youniverseslab/projects-datos", PJ_FILE = "proyectos.json";
+  const pjClave = () => { try { return localStorage.getItem("yv-projects-token"); } catch { return null; } };
   async function traerProjects() {
     const t = pjClave(); if (!t) return null;
     const r = await fetch(`https://api.github.com/repos/${PJ_REPO}/contents/${PJ_FILE}`, { cache: "no-store", headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github.raw+json" } });
