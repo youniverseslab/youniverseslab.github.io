@@ -658,7 +658,7 @@ const PATTERNS = [
   [/^No se pudo cargar la herramienta de PDF \((.*)\)\.$/, "Couldn't load the PDF tool ($1)."],
   [/^No se pudo cargar el lector de PDF \((.*)\)\.$/, "Couldn't load the PDF reader ($1)."],
   [/^No se pudo descargar el motor de conversión\. Necesitas conexión a internet la primera vez ?(.*)$/, "Couldn't download the conversion engine. You need an internet connection the first time$S1"],
-  [/^Para abrir fotos HEIC hace falta conexión a internet la primera vez ?(.*)$/, "Opening HEIC photos needs an internet connection the first time$S1"],
+  [/^No se pudo cargar el lector de fotos HEIC ?(.*)$/, "Couldn't load the HEIC photo reader$S1"],
   [/^No se pudo descargar el modelo de IA\. Necesitas conexión a internet la primera vez ?(.*)$/, "Couldn't download the AI model. You need an internet connection the first time$S1"],
   [/^· duración (.+)$/, "· length $1"],
   [/^Página (\d+)$/, "Page $1"],
