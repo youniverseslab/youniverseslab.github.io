@@ -15,3 +15,8 @@ Las demás apps del Lab viven en sus propios repositorios y se publican en su ru
 - **Comprobaciones:** `node scripts/comprobar.mjs` revisa enlaces rotos, JSON, errores de sintaxis y que las cabeceras estén al día. GitHub lo ejecuta solo en cada subida.
 
 Sin dependencias ni instalación: solo HTML, CSS y JavaScript.
+
+## Licencia
+
+- **Código** (HTML, CSS, JavaScript y scripts): software libre bajo la [GNU General Public License, versión 3 o posterior](LICENSE). Puedes usarlo, estudiarlo, modificarlo y compartirlo; si distribuyes una versión modificada, también debe ser software libre con su código disponible.
+- **Contenido** (textos, imágenes, capturas del catálogo, ilustraciones, logotipos, nombre y marca YOUNIVERSES): © 2026 YOUNIVERSES, todos los derechos reservados. No está incluido en la licencia del código.
