@@ -1,6 +1,6 @@
 // Service worker de YOUNIVERSES: permite instalar la web como app y abrirla sin conexión.
 // Estrategia: siempre primero la red (así nunca se queda una versión vieja) y, si no hay conexión, la copia guardada.
-const CACHE = "yv-202612210400";
+const CACHE = "yv-202612210430";
 // Esta dirección la comparten otras apps (/bus, /portals, /tallerdepixeles, /projects…): este service worker solo atiende
 // lo que es de la web de YOUNIVERSES y solo borra sus propias copias («yv-…»), nunca las de las demás apps.
 const OWN_DIRS = /^\/(img|editor|convertidor|herramientas|en)\//;
@@ -21,8 +21,8 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET" || url.origin !== location.origin || !own(url.pathname) || SKIP.test(url.pathname) || req.headers.has("range")) return;
   e.respondWith((async () => {
     try {
-      // «no-cache»: pregunta siempre a GitHub si hay versión nueva (si no la hay, responde al momento sin volver a descargar)
-      const res = await fetch(req.mode === "navigate" ? req : new Request(req, { cache: "no-cache" }));
+      // «no-cache»: pregunta siempre a GitHub si hay versión nueva (si no la hay, responde al momento sin volver a descargar), páginas incluidas
+      const res = await fetch(req, { cache: "no-cache" }); // también las páginas: así nunca sale una versión vieja guardada por el navegador
       if (res.ok && res.type === "basic") { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); }
       return res;
     } catch (err) {
