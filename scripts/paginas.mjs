@@ -3,7 +3,7 @@
 //   node scripts/paginas.mjs          → aplica los cambios
 //   node scripts/paginas.mjs --check  → solo comprueba (falla si algo no está al día); lo usa GitHub en cada subida
 // La cabecera y el pie se editan en plantillas/cabecera.html y plantillas/pie.html.
-import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, statSync, lstatSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, relative, sep } from "node:path";
 import vm from "node:vm";
@@ -25,6 +25,7 @@ function paginas(dir = RAIZ) {
   return readdirSync(dir).flatMap((n) => {
     const p = join(dir, n);
     if (n.startsWith(".") || ["node_modules", "plantillas", "scripts", "img"].includes(n)) return [];
+    if (lstatSync(p).isSymbolicLink()) return []; // un enlace a otro repo (por ejemplo, para probar) no es parte de la web
     if (statSync(p).isDirectory()) return paginas(p);
     return n.endsWith(".html") ? [relative(RAIZ, p).split(sep).join("/")] : [];
   });
