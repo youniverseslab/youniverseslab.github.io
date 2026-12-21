@@ -172,6 +172,7 @@ html:not([data-lang="en"]) .en, html[data-lang="en"] .es { display: none !import
 .hp { position: absolute; left: -9999px; }
 .mail { font-weight: 700; font-size: 1.05rem; word-break: break-all; }
 .socials { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+.socials:has(> :only-child) { grid-template-columns: 1fr; }
 .social { display: grid; gap: .15rem; justify-items: center; text-align: center; padding: .8rem .5rem; border-radius: 14px; border: 1px solid #e4e2ee; text-decoration: none; color: inherit; }
 .social i { font-style: normal; font-size: 1.3rem; color: var(--violet); }
 .social span { font-size: .78rem; color: var(--muted); }
@@ -294,6 +295,18 @@ html[data-theme="dark"] img[src$="simbolo-animado.svg"] { content: url("img/simb
 .cat-chips .chip:hover { border-color: var(--violet); }
 .cat-chips .chip.on { background: var(--violet); border-color: var(--violet); color: #fff; }
 .cat-cuenta { margin-left: auto; font-size: .85rem; color: var(--muted); }
+/* Tipo y Estado en una sola fila, con el contador a la derecha; en pantallas estrechas pasan a la línea siguiente */
+.cat-filtros-fila { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-bottom: .55rem; }
+.cat-filtros-fila .cat-filtros { margin-bottom: 0; flex: 0 0 auto; flex-wrap: nowrap; }
+.cat-filtros-fila .cat-chips { flex-wrap: nowrap; }
+.cat-chips .chip { white-space: nowrap; flex: 0 0 auto; }
+.cat-filtros-fila .cat-chips .chip { padding: 0 .8rem; }
+@media (max-width: 720px) {
+  .cat-filtros-fila .cat-filtros { flex: 1 1 100%; flex-wrap: wrap; align-items: flex-start; }
+  .cat-filtros-fila .cat-lbl { line-height: 36px; }
+  .cat-filtros-fila .cat-chips { flex-wrap: wrap; flex: 1 1 0; min-width: 0; }
+}
+.cat-filtros-fila .cat-lbl { width: auto; }
 .cat-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.1rem; margin-top: 1.2rem; }
 .cat-card { display: flex; flex-direction: column; background: var(--panel, #fff); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; color: var(--ink); text-decoration: none; transition: transform .15s, border-color .15s; }
 .cat-card:hover { transform: translateY(-2px); border-color: var(--violet); }
@@ -379,7 +392,9 @@ main.inicio > .section-title { margin-top: 3.4rem; }
 }
 
 /* ---------- Dibujos de cabecera (Catálogo y Contacto): planos, en la línea de los logos del Lab ---------- */
-.ilus { display: block; width: min(380px, 94%); height: auto; margin: -1rem auto 0; overflow: visible; }
+/* mismo aire que el símbolo de la portada: unos 24 px bajo la cabecera y unos 42 px hasta el título */
+.hero.small:has(.ilus) { padding-top: 22px; }
+.ilus { display: block; width: min(380px, 94%); height: auto; margin: 0 auto; overflow: visible; }
 .ilus-anillo { fill: none; stroke: var(--ink); stroke-width: 3.6; stroke-linecap: round; }
 .ilus-luna { fill: var(--ink); }
 .ilus-orbita { fill: none; stroke: var(--violet); stroke-opacity: .35; stroke-width: 1.5; stroke-dasharray: 1.5 6.5; stroke-linecap: round; }
@@ -387,6 +402,6 @@ main.inicio > .section-title { margin-top: 3.4rem; }
 .ilus-salta { animation: ilus-salta 6s ease-in-out infinite; }
 @keyframes ilus-brilla { 0%, 100% { opacity: .2; } 50% { opacity: .9; } }
 @keyframes ilus-salta { 0%, 22%, 100% { transform: translateY(0); } 9% { transform: translateY(-9px); } }
-.hero.small .ilus + h1 { margin-top: .4rem; }
-@media (max-width: 720px) { .ilus { width: min(320px, 96%); margin-top: -.6rem; } }
+.hero.small .ilus + h1 { margin-top: 42px; }
+@media (max-width: 720px) { .ilus { width: min(320px, 96%); } }
 @media (prefers-reduced-motion: reduce) { .ilus-estrella, .ilus-salta { animation: none; } }
