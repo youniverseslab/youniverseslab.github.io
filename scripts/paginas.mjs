@@ -13,7 +13,7 @@ const SITIO = "https://youniverseslab.github.io";
 const CHECK = process.argv.includes("--check");
 // Páginas que no llevan la cabecera común (tienen la suya) o que no van al mapa del sitio.
 const SIN_CABECERA = new Set(["admin.html"]);
-const FUERA_DEL_MAPA = new Set(["404.html", "admin.html"]);
+const FUERA_DEL_MAPA = new Set(["404.html", "admin.html", "marca.html"]); // marca: kit de marca, oculto de momento
 // Rutas que viven en otros repositorios pero forman parte de la web principal.
 const EXTRA_EN_MAPA = ["/editor/", "/convertidor/"];
 

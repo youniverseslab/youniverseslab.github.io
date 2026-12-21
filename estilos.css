@@ -361,3 +361,49 @@ main.inicio > .section-title { margin-top: 3.4rem; }
 
 @media (max-width: 720px) { .ilus { width: min(320px, 96%); } }
 @media (prefers-reduced-motion: reduce) { .ilus-estrella, .ilus-salta, .ilus-flota { animation: none; } }
+
+/* ================= KIT DE MARCA (/marca) ================= */
+.mk { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+.mk h2 { margin: 2.6rem 0 .4rem; font-size: 1.6rem; letter-spacing: -.01em; }
+.mk-arriba { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 1.2rem; }
+.mk-indice { text-align: center; color: var(--muted); font-size: .92rem; }
+.mk-fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.mk-ficha { display: flex; flex-direction: column; gap: .6rem; background: var(--panel, #fff); border: 1px solid var(--line); border-radius: 16px; padding: .7rem; }
+.mk-ficha.mk-ancha { grid-column: span 2; }
+@media (max-width: 560px) { .mk-ficha.mk-ancha { grid-column: auto; } }
+.mk-vista { position: relative; border-radius: 10px; aspect-ratio: 16 / 9; overflow: hidden; }
+.mk-vista svg { position: absolute; inset: 9%; width: 82%; height: 82%; overflow: visible; }
+.mk-app .mk-fichas { grid-template-columns: 1fr 1fr 2fr; }
+.mk-app .mk-ficha.mk-ancha { grid-column: auto; }
+@media (max-width: 820px) { .mk-app .mk-fichas { grid-template-columns: 1fr 1fr; } .mk-app .mk-ficha.mk-ancha { grid-column: span 2; } }
+.mk-info { display: flex; flex-direction: column; gap: .1rem; }
+.mk-info span { color: var(--muted); font-size: .84rem; line-height: 1.4; }
+.mk-mandos, .mk-bajar { display: flex; flex-wrap: wrap; gap: .4rem; }
+.mk-par { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.mk-par button { border: 0; background: none; padding: .3rem .7rem; font: inherit; font-size: .8rem; color: var(--muted); cursor: pointer; }
+.mk-par button[aria-pressed="true"] { background: var(--violet); color: #fff; }
+.mk-b { display: inline-flex; align-items: center; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 99px; padding: .3rem .75rem; font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+.mk-b:hover { border-color: var(--violet); color: var(--violet); }
+.mk-b:disabled { opacity: .5; cursor: wait; }
+.mk-b.mk-si { background: var(--violet); border-color: var(--violet); color: #fff; }
+.mk-png { display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; font-size: .82rem; color: var(--muted); padding: .5rem; background: var(--soft); border-radius: 10px; }
+.mk-png[hidden], .mk-png [hidden] { display: none; }
+.mk-png select, .mk-png input { font: inherit; font-size: .82rem; border: 1px solid var(--line); border-radius: 8px; padding: .2rem .4rem; background: var(--panel, #fff); color: var(--ink); }
+.mk-png input { width: 5.5em; }
+.mk-estado { margin: 0; font-size: .8rem; color: var(--muted); min-height: 1em; }
+.mk-app { margin-top: 1.4rem; }
+.mk-app h3 { margin: 0; font-size: 1.15rem; }
+.mk-app h3 span { color: var(--muted); font-weight: 400; }
+.mk-grupo { margin: 1.4rem 0 .6rem; font-size: 1rem; color: var(--muted); }
+.mk-colores { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .8rem; }
+.mk-color { display: flex; flex-direction: column; gap: .25rem; border: 1px solid var(--line); border-radius: 14px; padding: .55rem; background: var(--panel, #fff); }
+.mk-color i { display: block; height: 64px; border-radius: 9px; border: 1px solid var(--line); }
+.mk-color span { font-size: .8rem; color: var(--muted); line-height: 1.35; flex: 1; }
+.mk-copiar { display: flex; flex-wrap: wrap; gap: .3rem; }
+.mk-copiar button { border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 8px; padding: .2rem .5rem; font: 600 .78rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; cursor: pointer; }
+.mk-copiar button:hover { border-color: var(--violet); }
+.mk-letra { border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem; background: var(--panel, #fff); margin-top: 1rem; }
+.mk-muestra-letra { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -.02em; margin: 0 0 .4rem; line-height: 1.15; }
+.mk-pesos { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 1.3rem; margin-bottom: .6rem; }
+.mk-nota { font-size: .82rem; color: var(--muted); margin: .6rem 0 0; }
+.mk-reglas { color: var(--muted); }

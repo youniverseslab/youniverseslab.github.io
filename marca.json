@@ -1,0 +1,293 @@
+{
+  "_nota": "Lo escribe scripts/marca.mjs: no editar a mano. Kit de marca en /marca.",
+  "huella": "0f685beb140e",
+  "uso": "Los logos, iconos y dibujos son de YOUNIVERSES (todos los derechos reservados). Puedes usarlos para hablar del Lab, enlazarlo o enseñar sus apps, tal cual: sin cambiar los colores ni las proporciones, sin recortar el anillo y sin usarlos como si fueran tuyos o de otra marca. Las letras tienen su propia licencia (Inter: SIL Open Font License 1.1).",
+  "identidades": [
+    {
+      "id": "lab",
+      "nombre": "YOUNIVERSES Lab",
+      "logos": [
+        {
+          "id": "simbolo",
+          "nombre": "Símbolo",
+          "nota": "El planeta con su anillo. Para avatares, iconos y marcas pequeñas.",
+          "svg": "kit/iconos/lab.svg",
+          "animado": "kit/escenas/lab.svg",
+          "perfiles": true
+        },
+        {
+          "id": "logo",
+          "nombre": "Logo con letras",
+          "nota": "Símbolo y nombre. Para cabeceras, portadas y documentos.",
+          "claro": "img/logo.svg",
+          "oscuro": "img/logo-oscuro.svg"
+        },
+        {
+          "id": "simbolo-pequeno",
+          "nombre": "Símbolo pequeño",
+          "nota": "Sin anillo, para 16–32 px (pestaña del navegador).",
+          "svg": "kit/iconos/lab-pestana.svg"
+        }
+      ],
+      "apps": [
+        {
+          "id": "secuencia",
+          "nombre": "Secuencia",
+          "funcion": "edita tus vídeos",
+          "icono": "kit/iconos/secuencia.svg",
+          "pequeno": "kit/iconos/secuencia-pestana.svg",
+          "escena": "kit/escenas/secuencia.svg"
+        },
+        {
+          "id": "alquimia",
+          "nombre": "Alquimia",
+          "funcion": "convertidor de archivos",
+          "icono": "kit/iconos/alquimia.svg",
+          "pequeno": "kit/iconos/alquimia-pestana.svg",
+          "escena": "kit/escenas/alquimia.svg"
+        },
+        {
+          "id": "pixela",
+          "nombre": "Pixela",
+          "funcion": "taller de pixel art",
+          "icono": "kit/iconos/pixela.svg",
+          "pequeno": "kit/iconos/pixela-pestana.svg",
+          "escena": "kit/escenas/pixela.svg"
+        },
+        {
+          "id": "orbita",
+          "nombre": "Órbita",
+          "funcion": "programa tus vídeos",
+          "icono": "kit/iconos/orbita.svg",
+          "pequeno": "kit/iconos/orbita-pestana.svg",
+          "escena": "kit/escenas/orbita.svg"
+        },
+        {
+          "id": "tinta",
+          "nombre": "Tinta",
+          "funcion": "escribe tu historia",
+          "icono": "kit/iconos/tinta.svg",
+          "pequeno": "kit/iconos/tinta-pestana.svg",
+          "escena": "kit/escenas/tinta.svg"
+        },
+        {
+          "id": "refugio",
+          "nombre": "Refugio",
+          "funcion": "tu sala de lectura",
+          "icono": "kit/iconos/refugio.svg",
+          "pequeno": "kit/iconos/refugio-pestana.svg",
+          "escena": "kit/escenas/refugio.svg"
+        },
+        {
+          "id": "syds",
+          "nombre": "Syds",
+          "funcion": "genera y produce beats",
+          "icono": "kit/iconos/syds.svg",
+          "pequeno": "kit/iconos/syds-pestana.svg",
+          "escena": "kit/escenas/syds.svg"
+        },
+        {
+          "id": "portals",
+          "nombre": "Portals",
+          "funcion": "del móvil al PC",
+          "icono": "kit/iconos/portals.svg",
+          "pequeno": "kit/iconos/portals-pestana.svg",
+          "escena": "kit/escenas/portals.svg"
+        },
+        {
+          "id": "rec",
+          "nombre": "REC",
+          "funcion": "pantalla, cámara y voz",
+          "icono": "kit/iconos/rec.svg",
+          "pequeno": "kit/iconos/rec-pestana.svg",
+          "escena": "kit/escenas/rec.svg"
+        },
+        {
+          "id": "revela",
+          "nombre": "Revela",
+          "funcion": "edita tus fotos",
+          "icono": "kit/iconos/revela.svg",
+          "pequeno": "kit/iconos/revela-pestana.svg",
+          "escena": "kit/escenas/revela.svg"
+        },
+        {
+          "id": "projects",
+          "nombre": "PROjects",
+          "funcion": "organiza tus proyectos",
+          "icono": "kit/iconos/projects.svg",
+          "pequeno": "kit/iconos/projects-pestana.svg",
+          "escena": "kit/escenas/projects.svg"
+        }
+      ],
+      "web": [
+        {
+          "id": "web-contacto",
+          "nombre": "Contacto",
+          "nota": "dibujo de la página de contacto",
+          "escena": "kit/escenas/web-contacto.svg"
+        },
+        {
+          "id": "web-copia",
+          "nombre": "Copia",
+          "nota": "dibujo de la copia de seguridad",
+          "escena": "kit/escenas/web-copia.svg"
+        }
+      ],
+      "colores": [
+        {
+          "grupo": "Marca",
+          "lista": [
+            [
+              "Planeta",
+              "#6C5CE7",
+              "El violeta del Lab: planetas, botones principales. Igual en claro y oscuro.",
+              "--yv-planeta"
+            ],
+            [
+              "Violeta claro",
+              "#A99EF5",
+              "Anillo y luna en modo claro; detalles.",
+              "--yv-violeta-claro"
+            ],
+            [
+              "Violeta suave",
+              "#D9D4FB",
+              "Detalles dentro de los planetas, fondos de acento.",
+              "--yv-violeta-suave"
+            ],
+            [
+              "Anillo en oscuro",
+              "#ECEBF5",
+              "Anillo y luna sobre fondo oscuro (también el texto en oscuro).",
+              "--yv-anillo"
+            ],
+            [
+              "Acento en oscuro",
+              "#8B7DFF",
+              "Enlaces y acentos sobre fondo oscuro.",
+              "--yv-violet"
+            ],
+            [
+              "Oro",
+              "#F5B83D",
+              "La estrella fugaz (Novedades, Revela). Solo como chispa.",
+              ""
+            ]
+          ]
+        },
+        {
+          "grupo": "Modo claro",
+          "lista": [
+            [
+              "Tinta",
+              "#12131F",
+              "Texto.",
+              "--yv-ink"
+            ],
+            [
+              "Gris",
+              "#6B6C7B",
+              "Texto secundario.",
+              "--yv-muted"
+            ],
+            [
+              "Línea",
+              "#E7E6F0",
+              "Bordes.",
+              "--yv-line"
+            ],
+            [
+              "Fondo suave",
+              "#F6F5FC",
+              "Fondos de tarjetas y dibujos.",
+              "--yv-soft"
+            ],
+            [
+              "Blanco",
+              "#FFFFFF",
+              "Fondo y paneles.",
+              "--yv-bg"
+            ]
+          ]
+        },
+        {
+          "grupo": "Modo oscuro",
+          "lista": [
+            [
+              "Fondo oscuro",
+              "#0E0F18",
+              "Fondo.",
+              "--yv-bg"
+            ],
+            [
+              "Panel oscuro",
+              "#151624",
+              "Paneles.",
+              "--yv-panel"
+            ],
+            [
+              "Fondo suave oscuro",
+              "#171826",
+              "Fondos de tarjetas y dibujos.",
+              "--yv-soft"
+            ],
+            [
+              "Línea oscura",
+              "#2B2C40",
+              "Bordes.",
+              "--yv-line"
+            ],
+            [
+              "Gris claro",
+              "#A4A3B8",
+              "Texto secundario.",
+              "--yv-muted"
+            ]
+          ]
+        },
+        {
+          "grupo": "Estados",
+          "lista": [
+            [
+              "Bien",
+              "#1F9D61",
+              "Hecho, guardado (en oscuro #4CC38A).",
+              "--yv-ok"
+            ],
+            [
+              "Cuidado",
+              "#B7791F",
+              "Avisos (en oscuro #E5B454).",
+              "--yv-aviso"
+            ],
+            [
+              "Error",
+              "#D93F45",
+              "Errores y borrar (en oscuro #FF6B70).",
+              "--yv-error"
+            ]
+          ]
+        }
+      ],
+      "letras": [
+        {
+          "nombre": "Inter",
+          "uso": "La letra del Lab: textos, menús, botones y títulos de la web y del kit.",
+          "pesos": [
+            400,
+            500,
+            600,
+            700,
+            800
+          ],
+          "archivos": [
+            "kit/fuentes/inter-latin-wght-normal.woff2",
+            "kit/fuentes/inter-latin-ext-wght-normal.woff2"
+          ],
+          "licencia": "kit/fuentes/licencias/inter-OFL.txt",
+          "oficial": "https://rsms.me/inter/"
+        }
+      ]
+    }
+  ]
+}

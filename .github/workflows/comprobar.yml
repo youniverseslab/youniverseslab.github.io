@@ -31,4 +31,5 @@ jobs:
             git commit -am "Portada al día con el catálogo"
             git push
           fi
+      - run: node scripts/marca.mjs --check
       - run: node scripts/comprobar.mjs
