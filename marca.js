@@ -135,7 +135,7 @@
   <div class="mk-vista" data-vista></div>
   <div class="mk-info"><b>${esc(p.nombre)}</b>${p.nota ? `<span>${esc(p.nota)}</span>` : ""}</div>
   <div class="mk-mandos">
-    <div class="mk-par" role="group" aria-label="Fondo"><button type="button" data-tema-ficha="claro" aria-pressed="true">Claro</button><button type="button" data-tema-ficha="oscuro" aria-pressed="false">Oscuro</button></div>
+    ${p.chapa ? "" : `<div class="mk-par" role="group" aria-label="Fondo"><button type="button" data-tema-ficha="claro" aria-pressed="true">Claro</button><button type="button" data-tema-ficha="oscuro" aria-pressed="false">Oscuro</button></div>`}
     ${anim ? `<div class="mk-par" role="group" aria-label="Movimiento"><button type="button" data-modo="quieto" aria-pressed="true">Quieto</button>${anim.replace("<button", '<button aria-pressed="false"')}</div>` : ""}
   </div>
   <div class="mk-bajar">
@@ -146,7 +146,7 @@
   <div class="mk-png" hidden>
     <label>Tamaño <select data-perfil>${PERFILES.map(([n], i) => `<option value="${i}">${esc(n)}</option>`).join("")}</select></label>
     <label data-libre>Ancho <input type="number" data-ancho value="1024" min="16" max="4096" step="1"> px</label>
-    <label>Fondo <select data-fondo><option value="">Transparente</option><option value="blanco">Blanco</option><option value="oscuro">Oscuro</option><option value="suave">Suave</option></select></label>
+    <label>Fondo <select data-fondo><option value="">Transparente</option><option value="blanco">Blanco</option><option value="oscuro">Oscuro</option><option value="suave">Suave</option><option value="violeta">Violeta</option></select></label>
     <label>Margen <select data-margen><option value="0">0 %</option><option value=".1">10 %</option><option value=".2">20 %</option></select></label>
     <button type="button" class="mk-b mk-si" data-hacer-png>Descargar PNG</button>
   </div>
@@ -171,7 +171,7 @@
     if (svg) { svg.removeAttribute("width"); svg.removeAttribute("height"); svg.setAttribute("aria-hidden", "true"); if (animado) svg.classList.add("yv-escena"); else svg.classList.remove("yv-escena"); }
   }
   async function descargar(el, que) {
-    const p = fichas.get(el.id), tema = el.dataset.tema, base = `${datos.identidades[0].id}-${p.id}-${tema}`;
+    const p = fichas.get(el.id), tema = el.dataset.tema, base = `${datos.identidades[0].id}-${p.id}` + (p.chapa ? "" : `-${tema}`);
     const estado = $(".mk-estado", el); const aviso = (x) => (estado.textContent = x);
     try {
       if (que === "png") { $(".mk-png", el).hidden = !$(".mk-png", el).hidden; return; }
@@ -197,14 +197,17 @@
         const sel = $("[data-perfil]", el), [nombre, perfil, hueco] = PERFILES[sel ? +sel.value : 0];
         const ancho = perfil || Math.max(16, Math.min(4096, +$("[data-ancho]", el).value || 1024));
         const fondoSel = $("[data-fondo]", el).value;
-        const fondo = perfil && perfil >= 400 ? "#FFFFFF" : ({ blanco: "#FFFFFF", oscuro: "#0E0F18", suave: TEMAS[tema].suave }[fondoSel] || "");
-        const margen = perfil ? 1 - hueco : +$("[data-margen]", el).value;
-        let s = conColores(await svgDe(p, tema, false), perfil >= 400 ? "claro" : tema, fondo || TEMAS[tema].hueco);
+        const FONDOS = { blanco: "#FFFFFF", oscuro: "#161728", suave: TEMAS[tema].suave, violeta: "#6455E0" };
+        // sello (símbolo plano): fondo blanco y su margen; chapa: el fondo y el margen que elijas
+        const sello = perfil && perfil >= 400 && !p.chapa;
+        const fondo = sello ? "#FFFFFF" : (FONDOS[fondoSel] || "");
+        const margen = sello ? 1 - hueco : +$("[data-margen]", el).value;
+        let s = conColores(await svgDe(p, tema, false), sello ? "claro" : tema, fondo || TEMAS[tema].hueco);
         if (/<animate|<set /.test(s)) s = hornear(s, [FINAL])[0];
         const cuadrado = perfil ? ancho : 0;
         const c = await lienzo(s, { ancho, fondo, margen, alto: cuadrado || undefined });
-        bajar(await blob(c), `${base}-${c.width}x${c.height}.png`);
-        aviso(perfil ? `${nombre}: fondo blanco y anillo violeta claro (el sello).` : "");
+        bajar(await blob(c), `${base}${p.chapa && fondoSel ? "-fondo-" + fondoSel : ""}-${c.width}x${c.height}.png`);
+        aviso(sello ? `${nombre}: fondo blanco y anillo violeta claro (el sello).` : "");
       }
     } catch (e) { aviso("No se pudo: " + e.message); }
   }
@@ -265,12 +268,20 @@
       const zip = new JSZip(), raiz = zip.folder(`${id.id}-kit-de-marca`);
       const piezas = [
         ...id.logos.map((p) => ["logos", p]),
-        ...id.apps.flatMap((a) => [["apps/" + a.id, { id: a.id + "-icono", svg: a.icono }], ["apps/" + a.id, { id: a.id + "-pequeno", svg: a.pequeno }], ["apps/" + a.id, { id: a.id + "-escena", svg: a.escena, animado: a.escena }]]),
+        ...id.apps.flatMap((a) => [["apps/" + a.id, { id: a.id + "-chapa", svg: a.chapa, chapa: true }], ["apps/" + a.id, { id: a.id + "-icono", svg: a.icono }], ["apps/" + a.id, { id: a.id + "-pequeno", svg: a.pequeno }], ["apps/" + a.id, { id: a.id + "-escena", svg: a.escena, animado: a.escena }]]),
         ...id.web.map((w) => ["web", { id: w.id, svg: w.escena, animado: w.escena }]),
       ];
       let i = 0;
       for (const [carpeta, p] of piezas) {
         aviso(`Preparando ${++i} de ${piezas.length}… (${p.id})`);
+        if (p.chapa) {
+          // la chapa es una sola: transparente y sobre fondo oscuro y violeta, como las de perfil
+          let s = await traer(p.svg); const f = raiz.folder(carpeta);
+          f.file(`${p.id}.svg`, s);
+          f.file(`${p.id}-1024.png`, await blob(await lienzo(s, { ancho: 1024, alto: 1024 })));
+          for (const [n, c] of [["oscuro", "#161728"], ["violeta", "#6455E0"]]) f.file(`${p.id}-fondo-${n}-1024.png`, await blob(await lienzo(s, { ancho: 1024, alto: 1024, fondo: c, margen: .2 })));
+          continue;
+        }
         for (const tema of ["claro", "oscuro"]) {
           let s = conColores(await svgDe(p, tema, false), tema);
           if (/<animate|<set /.test(s)) s = hornear(s, [FINAL])[0];
@@ -297,7 +308,7 @@
         fl.file("LEEME.txt", `${l.nombre}: ${l.uso}\nPara instalarla en el ordenador: ${l.oficial}\n`);
       }
       raiz.file("LEEME.txt", `Kit de marca de ${id.nombre}\nhttps://youniverseslab.github.io/marca (versión ${datos.huella})\n\n${datos.uso}\n\n`
-        + "Carpetas: logos, apps (icono, icono pequeño y escena de cada una), web (dibujos de la web), perfiles (sellos listos para redes), colores (CSS, JSON, GIMP/Inkscape/Krita .gpl y Adobe .ase) y letras.\n"
+        + "Carpetas: logos, apps (chapa, icono, icono pequeño y escena de cada una), web (dibujos de la web), perfiles (sellos listos para redes), colores (CSS, JSON, GIMP/Inkscape/Krita .gpl y Adobe .ase) y letras.\n"
         + "Cada dibujo va en claro y oscuro, en SVG y PNG de 1024 px; las escenas, también en SVG animado (se anima una vez al abrirse).\n");
       aviso("Comprimiendo…");
       bajar(await zip.generateAsync({ type: "blob" }), `${id.id}-kit-de-marca.zip`);
@@ -313,6 +324,7 @@
     $("#mk-apps").innerHTML = id.apps.map((a) => `<section class="mk-app"><h3>${esc(a.nombre)} <span>· ${esc(a.funcion)}</span></h3><div class="mk-fichas">`
       + ficha({ id: a.id + "-icono", nombre: "Icono", nota: "Quieto. Cabeceras, listas, botones.", svg: a.icono })
       + ficha({ id: a.id + "-pequeno", nombre: "Icono pequeño", nota: "Sin anillo, para 16–32 px.", svg: a.pequeno })
+      + ficha({ id: a.id + "-chapa", nombre: "Chapa", nota: "Con volumen, para perfiles y redes.", svg: a.chapa, chapa: true })
       + ficha({ id: a.id + "-escena", nombre: "Escena", nota: "Con su historia. Cabeceras, fichas, pantallas vacías.", svg: a.escena, animado: a.escena }, "mk-ancha")
       + `</div></section>`).join("");
     $("#mk-web").innerHTML = id.web.map((w) => ficha({ id: w.id, nombre: w.nombre, nota: w.nota, svg: w.escena, animado: w.escena }, "mk-ancha")).join("");
@@ -325,7 +337,8 @@
       pintarVista(el);
       // perfiles (sello) solo en el símbolo
       const p = fichas.get(el.id);
-      if (!p.perfiles) $("[data-perfil]", el).closest("label").remove();
+      if (!p.perfiles && !p.chapa) $("[data-perfil]", el).closest("label").remove();
+      if (p.chapa) el.classList.add("mk-es-chapa");
     });
   }
   document.addEventListener("click", async (e) => {
@@ -348,8 +361,8 @@
   });
   document.addEventListener("change", (e) => {
     const s = e.target.closest("[data-perfil]"); if (!s) return;
-    const f = s.closest(".mk-ficha"), libre = !+s.value;
-    $("[data-libre]", f).hidden = !libre; $("[data-fondo]", f).closest("label").hidden = !libre; $("[data-margen]", f).closest("label").hidden = !libre;
+    const f = s.closest(".mk-ficha"), libre = !+s.value, chapa = f.classList.contains("mk-es-chapa");
+    $("[data-libre]", f).hidden = !libre; $("[data-fondo]", f).closest("label").hidden = !libre && !chapa; $("[data-margen]", f).closest("label").hidden = !libre && !chapa;
   });
 
   fetch("/marca.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => { datos = j; pintar(); })

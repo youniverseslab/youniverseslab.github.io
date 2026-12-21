@@ -1,6 +1,6 @@
 {
   "_nota": "Lo escribe scripts/marca.mjs: no editar a mano. Kit de marca en /marca.",
-  "huella": "0f685beb140e",
+  "huella": "d66708e565de",
   "uso": "Los logos, iconos y dibujos son de YOUNIVERSES (todos los derechos reservados). Puedes usarlos para hablar del Lab, enlazarlo o enseñar sus apps, tal cual: sin cambiar los colores ni las proporciones, sin recortar el anillo y sin usarlos como si fueran tuyos o de otra marca. Las letras tienen su propia licencia (Inter: SIL Open Font License 1.1).",
   "identidades": [
     {
@@ -23,6 +23,13 @@
           "oscuro": "img/logo-oscuro.svg"
         },
         {
+          "id": "chapa",
+          "nombre": "Chapa",
+          "nota": "El símbolo en una chapa con volumen. Para fotos de perfil y redes (fuera del Lab). Anillo oscuro.",
+          "svg": "kit/chapas/lab.svg",
+          "chapa": true
+        },
+        {
           "id": "simbolo-pequeno",
           "nombre": "Símbolo pequeño",
           "nota": "Sin anillo, para 16–32 px (pestaña del navegador).",
@@ -36,7 +43,8 @@
           "funcion": "edita tus vídeos",
           "icono": "kit/iconos/secuencia.svg",
           "pequeno": "kit/iconos/secuencia-pestana.svg",
-          "escena": "kit/escenas/secuencia.svg"
+          "escena": "kit/escenas/secuencia.svg",
+          "chapa": "kit/chapas/secuencia.svg"
         },
         {
           "id": "alquimia",
@@ -44,7 +52,8 @@
           "funcion": "convertidor de archivos",
           "icono": "kit/iconos/alquimia.svg",
           "pequeno": "kit/iconos/alquimia-pestana.svg",
-          "escena": "kit/escenas/alquimia.svg"
+          "escena": "kit/escenas/alquimia.svg",
+          "chapa": "kit/chapas/alquimia.svg"
         },
         {
           "id": "pixela",
@@ -52,7 +61,8 @@
           "funcion": "taller de pixel art",
           "icono": "kit/iconos/pixela.svg",
           "pequeno": "kit/iconos/pixela-pestana.svg",
-          "escena": "kit/escenas/pixela.svg"
+          "escena": "kit/escenas/pixela.svg",
+          "chapa": "kit/chapas/pixela.svg"
         },
         {
           "id": "orbita",
@@ -60,7 +70,8 @@
           "funcion": "programa tus vídeos",
           "icono": "kit/iconos/orbita.svg",
           "pequeno": "kit/iconos/orbita-pestana.svg",
-          "escena": "kit/escenas/orbita.svg"
+          "escena": "kit/escenas/orbita.svg",
+          "chapa": "kit/chapas/orbita.svg"
         },
         {
           "id": "tinta",
@@ -68,7 +79,8 @@
           "funcion": "escribe tu historia",
           "icono": "kit/iconos/tinta.svg",
           "pequeno": "kit/iconos/tinta-pestana.svg",
-          "escena": "kit/escenas/tinta.svg"
+          "escena": "kit/escenas/tinta.svg",
+          "chapa": "kit/chapas/tinta.svg"
         },
         {
           "id": "refugio",
@@ -76,7 +88,8 @@
           "funcion": "tu sala de lectura",
           "icono": "kit/iconos/refugio.svg",
           "pequeno": "kit/iconos/refugio-pestana.svg",
-          "escena": "kit/escenas/refugio.svg"
+          "escena": "kit/escenas/refugio.svg",
+          "chapa": "kit/chapas/refugio.svg"
         },
         {
           "id": "syds",
@@ -84,7 +97,8 @@
           "funcion": "genera y produce beats",
           "icono": "kit/iconos/syds.svg",
           "pequeno": "kit/iconos/syds-pestana.svg",
-          "escena": "kit/escenas/syds.svg"
+          "escena": "kit/escenas/syds.svg",
+          "chapa": "kit/chapas/syds.svg"
         },
         {
           "id": "portals",
@@ -92,7 +106,8 @@
           "funcion": "del móvil al PC",
           "icono": "kit/iconos/portals.svg",
           "pequeno": "kit/iconos/portals-pestana.svg",
-          "escena": "kit/escenas/portals.svg"
+          "escena": "kit/escenas/portals.svg",
+          "chapa": "kit/chapas/portals.svg"
         },
         {
           "id": "rec",
@@ -100,7 +115,8 @@
           "funcion": "pantalla, cámara y voz",
           "icono": "kit/iconos/rec.svg",
           "pequeno": "kit/iconos/rec-pestana.svg",
-          "escena": "kit/escenas/rec.svg"
+          "escena": "kit/escenas/rec.svg",
+          "chapa": "kit/chapas/rec.svg"
         },
         {
           "id": "revela",
@@ -108,7 +124,8 @@
           "funcion": "edita tus fotos",
           "icono": "kit/iconos/revela.svg",
           "pequeno": "kit/iconos/revela-pestana.svg",
-          "escena": "kit/escenas/revela.svg"
+          "escena": "kit/escenas/revela.svg",
+          "chapa": "kit/chapas/revela.svg"
         },
         {
           "id": "projects",
@@ -116,7 +133,8 @@
           "funcion": "organiza tus proyectos",
           "icono": "kit/iconos/projects.svg",
           "pequeno": "kit/iconos/projects-pestana.svg",
-          "escena": "kit/escenas/projects.svg"
+          "escena": "kit/escenas/projects.svg",
+          "chapa": "kit/chapas/projects.svg"
         }
       ],
       "web": [

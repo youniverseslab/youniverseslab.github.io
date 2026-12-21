@@ -11,6 +11,7 @@ import { createHash } from "node:crypto";
 const RAIZ = new URL("..", import.meta.url).pathname;
 const CHECK = process.argv.includes("--check");
 
+// Chapas (kit/chapas): el icono con volumen, para perfiles y redes; las escribe generador/kit.py como los iconos.
 // Apps del Lab: id del archivo en el kit → nombre y función (los nombres nuevos de la 4.2)
 const APPS = [
   ["secuencia", "Secuencia", "edita tus vídeos"],
@@ -33,9 +34,10 @@ const IDENTIDADES = [{
   logos: [
     { id: "simbolo", nombre: "Símbolo", nota: "El planeta con su anillo. Para avatares, iconos y marcas pequeñas.", svg: "kit/iconos/lab.svg", animado: "kit/escenas/lab.svg", perfiles: true },
     { id: "logo", nombre: "Logo con letras", nota: "Símbolo y nombre. Para cabeceras, portadas y documentos.", claro: "img/logo.svg", oscuro: "img/logo-oscuro.svg" },
+    { id: "chapa", nombre: "Chapa", nota: "El símbolo en una chapa con volumen. Para fotos de perfil y redes (fuera del Lab). Anillo oscuro.", svg: "kit/chapas/lab.svg", chapa: true },
     { id: "simbolo-pequeno", nombre: "Símbolo pequeño", nota: "Sin anillo, para 16–32 px (pestaña del navegador).", svg: "kit/iconos/lab-pestana.svg" },
   ],
-  apps: APPS.map(([id, nombre, funcion]) => ({ id, nombre, funcion, icono: `kit/iconos/${id}.svg`, pequeno: `kit/iconos/${id}-pestana.svg`, escena: `kit/escenas/${id}.svg` })),
+  apps: APPS.map(([id, nombre, funcion]) => ({ id, nombre, funcion, icono: `kit/iconos/${id}.svg`, pequeno: `kit/iconos/${id}-pestana.svg`, escena: `kit/escenas/${id}.svg`, chapa: `kit/chapas/${id}.svg` })),
   web: WEB.map(([id, nombre, nota]) => ({ id, nombre, nota, escena: `kit/escenas/${id}.svg` })),
   colores: [
     { grupo: "Marca", lista: [
@@ -78,13 +80,13 @@ const archivos = [];
 const anota = (f) => { if (!f) return; if (!existsSync(join(RAIZ, f))) throw new Error("No existe " + f); archivos.push(f); };
 for (const id of IDENTIDADES) {
   id.logos.forEach((l) => [l.svg, l.animado, l.claro, l.oscuro].forEach(anota));
-  id.apps.forEach((a) => [a.icono, a.pequeno, a.escena].forEach(anota));
+  id.apps.forEach((a) => [a.icono, a.pequeno, a.escena, a.chapa].forEach(anota));
   id.web.forEach((w) => anota(w.escena));
   id.letras.forEach((l) => [...l.archivos, l.licencia].forEach(anota));
 }
 // ¿hay en el kit algún icono o escena que no esté en la lista?
 const enLista = new Set(archivos);
-const sueltos = ["kit/iconos", "kit/escenas"].flatMap((d) => readdirSync(join(RAIZ, d)).map((n) => d + "/" + n)).filter((f) => !enLista.has(f));
+const sueltos = ["kit/iconos", "kit/escenas", "kit/chapas"].flatMap((d) => readdirSync(join(RAIZ, d)).map((n) => d + "/" + n)).filter((f) => !enLista.has(f));
 if (sueltos.length) console.warn("Aviso: en el kit hay archivos que no salen en marca.json:", sueltos.join(", "));
 
 const h = createHash("sha256");
