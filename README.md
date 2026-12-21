@@ -8,10 +8,14 @@ Las demás apps del Lab viven en sus propios repositorios y se publican en su ru
 ## Cómo se edita
 
 - **Cabecera y pie de todas las páginas:** `plantillas/cabecera.html` y `plantillas/pie.html`. Después, `node scripts/paginas.mjs` los copia a todas las páginas y rehace `sitemap.xml`.
-- **Kit común de las apps** (colores, modo claro/oscuro, idioma y cabecera pequeña con vuelta al Lab): `kit/`. Cómo usarlo en `kit/README.md`.
+- **Versión de los estilos y scripts compartidos:** las páginas piden `/estilos.css?v=…` (y lo mismo con `site.js`, `portada.js`, `catalogo.js` y `copia.js`) con una huella de su contenido. `node scripts/paginas.mjs` la pone al día; si se olvida, GitHub lo hace solo al subir. Así nadie ve una página nueva con estilos viejos.
+- **Aire bajo la cabecera, igual en todas las páginas:** con dibujo o símbolo, unos 24 px hasta el dibujo y 42 px hasta el título (como la portada); sin dibujo, el título a unos 30 px; en las herramientas, la miga de pan a 24 px. Las reglas están juntas al final de la parte de dibujos de `estilos.css`. Los dibujos de cabecera (`svg.ilus`) llevan el `viewBox` recortado a lo que se ve.
+- **Estilos compartidos:** `estilos.css`, `site.js` e `i18n.js` también los usan el Editor (`site.js`, `i18n.js`) y el Convertidor (los tres). Antes de borrar una regla o una función, buscarla también en esos dos repos.
+- **Kit común de las apps** (colores, modo claro/oscuro, idioma y cabecera pequeña con vuelta al Lab): `kit/`. Lo usan Revela y PROjects; cómo añadirlo a una app en `kit/README.md`.
 - **Catálogo:** desde `/admin` (o editando `catalogo.json`). Las imágenes van en `img/catalogo/`.
 - **Apps de la portada:** también desde `/admin`, con «En la portada» (Grande, En la lista o No) y en el orden del catálogo. `portada.js` las pinta igual en dos sitios: `node scripts/paginas.mjs` las deja escritas en `index.html` (entre `<!-- portada-apps -->` y `<!-- /portada-apps -->`) y el navegador las vuelve a leer de `catalogo.json` al abrir la portada. Al guardar desde `/admin`, GitHub rehace solo `index.html` (ver `.github/workflows/comprobar.yml`).
 - **Novedades:** en `novedades.html`; las tres más recientes se copian a mano en la portada (`index.html`).
+- **Contacto y redes:** `contacto.html`. Solo salen las redes que ya existen (ahora, YouTube @youniverseslab); para añadir una, copiar el enlace de YouTube y cambiar dirección, icono y nombre.
 - **Comprobaciones:** `node scripts/comprobar.mjs` revisa enlaces rotos, JSON, errores de sintaxis y que las cabeceras estén al día. GitHub lo ejecuta solo en cada subida.
 
 Sin dependencias ni instalación: solo HTML, CSS y JavaScript.

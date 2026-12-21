@@ -1,9 +1,10 @@
-// Mantiene iguales la cabecera y el pie de todas las páginas, escribe en la portada las apps elegidas en el catálogo
+// Mantiene iguales la cabecera y el pie de todas las páginas, pone la versión (?v=) a estilos.css y a los .js compartidos, escribe en la portada las apps elegidas en el catálogo
 // (campo «portada» de catalogo.json, con portada.js) y rehace el mapa del sitio.
 //   node scripts/paginas.mjs          → aplica los cambios
 //   node scripts/paginas.mjs --check  → solo comprueba (falla si algo no está al día); lo usa GitHub en cada subida
 // La cabecera y el pie se editan en plantillas/cabecera.html y plantillas/pie.html.
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join, relative, sep } from "node:path";
 import vm from "node:vm";
 
@@ -61,13 +62,21 @@ const escribir = (f, nuevo) => {
   else writeFileSync(p, nuevo);
 };
 
+// ---------- versión de los estilos y scripts compartidos ----------
+// Cada página pide /estilos.css?v=… (y lo mismo con los .js de la raíz) con una huella de su contenido: cuando cambian,
+// cambia la dirección y ningún navegador ni la caché de GitHub pueden servir la versión vieja junto a una página nueva.
+const VERSIONADOS = ["estilos.css", "site.js", "portada.js", "catalogo.js", "copia.js"];
+const huella = Object.fromEntries(VERSIONADOS.map((n) => [n, createHash("sha256").update(readFileSync(join(RAIZ, n))).digest("hex").slice(0, 8)]));
+const versionar = (html) => html.replace(/(\s(?:href|src)=")\/(estilos\.css|site\.js|portada\.js|catalogo\.js|copia\.js)(?:\?v=[^"]*)?"/g, (_, a, n) => `${a}/${n}?v=${huella[n]}"`);
+
 const todas = paginas();
 for (const f of todas) {
-  if (SIN_CABECERA.has(f)) continue;
   const html = readFileSync(join(RAIZ, f), "utf8");
-  if (!/<header class="top">/.test(html)) continue;
-  let nuevo = html.replace(/<header class="top">[\s\S]*?<\/header>/, cabeceraPara(f, html));
-  nuevo = nuevo.replace(/<footer>[\s\S]*?<\/footer>/, PIE);
+  let nuevo = versionar(html);
+  if (!SIN_CABECERA.has(f) && /<header class="top">/.test(html)) {
+    nuevo = nuevo.replace(/<header class="top">[\s\S]*?<\/header>/, cabeceraPara(f, nuevo));
+    nuevo = nuevo.replace(/<footer>[\s\S]*?<\/footer>/, PIE);
+  }
   escribir(f, nuevo);
 }
 

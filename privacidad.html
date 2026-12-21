@@ -19,8 +19,8 @@
   <meta property="og:title" content="Política de privacidad · YOUNIVERSES">
   <meta property="og:description" content="Política de privacidad de YOUNIVERSES: sitio web, editor de vídeo, convertidor, programador de YouTube y futuras herramientas.">
   <meta property="og:image" content="https://youniverseslab.github.io/img/simbolo-512.png">
-  <link rel="stylesheet" href="/estilos.css">
-  <script src="/site.js" defer></script>
+  <link rel="stylesheet" href="/estilos.css?v=edacd1d7">
+  <script src="/site.js?v=8c603270" defer></script>
   <link rel="canonical" href="https://youniverseslab.github.io/privacidad">
 </head>
 <body>
@@ -39,7 +39,7 @@
     <article class="doc">
       <div class="es">
       <h1>Política de privacidad</h1>
-      <p class="muted">Última actualización: 23 de noviembre de 2026</p>
+      <p class="muted">Última actualización: 21 de diciembre de 2026</p>
 
       <p>Esta política se aplica a todo YOUNIVERSES: este sitio web, el <a href="#editor">editor de vídeo en el navegador</a>, el <a href="#convertidor">convertidor</a>, el <a href="#programador">programador de YouTube para escritorio</a> y cualquier otra herramienta que publiquemos con la marca YOUNIVERSES.</p>
 
@@ -94,25 +94,34 @@
         <li>Puedes revocar el acceso en cualquier momento en la <a href="https://myaccount.google.com/permissions">página de permisos de tu cuenta de Google</a>.</li>
       </ul>
 
-      <h2>6. Nuevas herramientas</h2>
+      <h2 id="otras">6. Otras apps del Lab</h2>
+      <ul>
+        <li><b>REC, Revela, Taller de píxeles, Sala de lectura, Escribiendo mi historia y Fábrica de Beats</b> funcionan enteras en tu dispositivo: lo que grabas, editas, dibujas, lees o escribes no sale de él. Lo que guardan para que no pierdas tu trabajo se queda en el almacenamiento del navegador de ese dispositivo. La cámara, el micrófono y la pantalla solo se usan cuando pulsas grabar y das permiso.</li>
+        <li><b>Ruta Verde</b> (transporte público de Sevilla) necesita servicios de fuera para funcionar: los horarios y líneas del Consorcio de Transportes, el mapa (OpenStreetMap y Esri), la búsqueda de lugares (Nominatim y Photon, de OpenStreetMap y Komoot), las rutas a pie (OSRM) y las bicis públicas (CityBikes). Al usarlos, tu navegador les envía lo necesario para responder (el texto que buscas o los puntos de una ruta, que pueden incluir tu ubicación si la usas) y, como cualquier web, tu dirección IP. Tu ubicación solo se pide cuando tú la usas, y tus favoritos y rutas recientes se guardan en tu navegador.</li>
+        <li><b>PROjects</b> guarda tu lista en tu navegador. Si conectas una clave de GitHub para guardarla en tu propio repositorio, la app habla directamente con GitHub; la clave se queda solo en ese navegador.</li>
+        <li><b>Portals</b> (programa de escritorio) pasa los archivos entre tus dispositivos por tu propia red, sin nube y sin cuentas.</li>
+        <li>El <b>catálogo</b> consulta la API pública de GitHub para mostrar cuándo se actualizó cada app. La <b>copia de seguridad</b> se hace y se restaura en tu dispositivo, no se envía a ningún sitio y nunca incluye claves.</li>
+      </ul>
+
+      <h2>7. Nuevas herramientas</h2>
       <p>Cada herramienta nueva de YOUNIVERSES seguirá el mismo principio de procesamiento en tu dispositivo. Si alguna necesitara tratar datos de otra forma (por ejemplo, conectarse a otro servicio), lo explicaremos en esta política antes de publicarla y te lo indicaremos dentro de la propia herramienta.</p>
 
-      <h2>7. Menores</h2>
+      <h2>8. Menores</h2>
       <p>YOUNIVERSES no está dirigido a menores de 14 años y no recoge conscientemente datos de menores.</p>
 
-      <h2>8. Tus derechos</h2>
+      <h2>9. Tus derechos</h2>
       <p>Como no guardamos tus datos en nuestros servidores, normalmente no tenemos información tuya que consultar, corregir o borrar: puedes eliminarla tú directamente con las opciones descritas arriba. Si nos has escrito por correo, puedes pedirnos que borremos esos mensajes. Para cualquier solicitud o duda, escríbenos a <a href="mailto:youniverses.info@gmail.com">youniverses.info@gmail.com</a>. También puedes reclamar ante la autoridad de protección de datos de tu país.</p>
 
-      <h2>9. Cambios</h2>
+      <h2>10. Cambios</h2>
       <p>Si esta política cambia, publicaremos aquí la nueva versión con su fecha de actualización.</p>
 
-      <h2>10. Contacto</h2>
+      <h2>11. Contacto</h2>
       <p><a href="mailto:youniverses.info@gmail.com">youniverses.info@gmail.com</a></p>
 
       </div>
       <div class="en" id="english">
       <h1>Privacy Policy</h1>
-      <p class="muted">Last updated: November 23, 2026</p>
+      <p class="muted">Last updated: December 21, 2026</p>
       <p>This policy applies to all of YOUNIVERSES: this website, the in-browser video editor, the converter, the desktop YouTube scheduler, and any other tool we publish under the YOUNIVERSES brand.</p>
       <h2>1. Our principle</h2>
       <p>YOUNIVERSES tools are designed to run <b>on your own device</b>. We have no user accounts, do not store your files on our servers, and do not sell or share data for advertising. We use no advertising, tracking cookies or analytics.</p>
@@ -128,15 +137,24 @@
       <p><b>Data accessed:</b> the OAuth credentials Google issues when you authorize the app; your YouTube channel name (via <code>youtube.readonly</code>) only to show which channel is connected; and the videos, thumbnails and metadata you enter (title, description, tags, category, language, privacy and publish date), sent to YouTube via <code>youtube.upload</code>. It does not access your other videos, comments, analytics, subscribers, email or any other account data.</p>
       <p><b>Use:</b> solely to upload and schedule the videos you choose on your own channel; never for advertising, analytics or profiling, and never sold. <b>Storage:</b> only on your computer (<code>token.json</code>, <code>cola.json</code> and temporary copies deleted after each upload); YOUNIVERSES never receives this data. <b>Sharing:</b> only with Google/YouTube through its API to perform the uploads you request.</p>
       <p><b>Retention and deletion:</b> credentials are kept until you disconnect; "Desconectar" (Disconnect) revokes access with Google and deletes them from your computer. The channel name is refreshed every time the app starts. "Borrar todos mis datos" (Delete all my data) removes credentials, the video list and temporary files. You can revoke access at any time from your <a href="https://myaccount.google.com/permissions">Google Account permissions page</a> (<a href="https://security.google.com/settings/security/permissions">security settings</a>).</p>
-      <h2>6. New tools</h2>
+      <h2 id="other-apps">6. Other Lab apps</h2>
+      <ul>
+        <li><b>REC, Revela, Pixel workshop, Reading room, Writing my story and Beat factory</b> run entirely on your device: what you record, edit, draw, read or write never leaves it. What they save so you don't lose your work stays in that device's browser storage. The camera, microphone and screen are only used when you press record and give permission.</li>
+        <li><b>Ruta Verde</b> (Seville public transport) needs outside services to work: the Transport Consortium's timetables and lines, the map (OpenStreetMap and Esri), place search (Nominatim and Photon, from OpenStreetMap and Komoot), walking routes (OSRM) and public bikes (CityBikes). When it uses them, your browser sends what they need to answer (what you search for or the points of a route, which may include your location if you use it) and, like any website, your IP address. Your location is only requested when you use it, and your favorites and recent routes are kept in your browser.</li>
+        <li><b>PROjects</b> keeps your list in your browser. If you connect a GitHub key to save it in your own repository, the app talks directly to GitHub; the key stays only in that browser.</li>
+        <li><b>Portals</b> (desktop program) moves files between your devices over your own network, with no cloud and no accounts.</li>
+        <li>The <b>catalog</b> queries GitHub's public API to show when each app was last updated. The <b>backup</b> is made and restored on your device, is never sent anywhere and never includes keys.</li>
+      </ul>
+
+      <h2>7. New tools</h2>
       <p>Every new YOUNIVERSES tool will follow the same on-device principle. If one ever needs to handle data differently (for example, by connecting to another service), we will describe it in this policy before releasing it and tell you inside the tool.</p>
-      <h2>7. Children</h2>
+      <h2>8. Children</h2>
       <p>YOUNIVERSES is not directed to children under 14 and does not knowingly collect data from them.</p>
-      <h2>8. Your rights</h2>
+      <h2>9. Your rights</h2>
       <p>Because we do not keep your data on our servers, we usually hold nothing about you to access, correct or delete; you can remove it yourself with the options above. If you emailed us, you can ask us to delete those messages. For any request, write to <a href="mailto:youniverses.info@gmail.com">youniverses.info@gmail.com</a>. You may also complain to your local data protection authority.</p>
-      <h2>9. Changes</h2>
+      <h2>10. Changes</h2>
       <p>Any changes will be posted on this page with a new update date.</p>
-      <h2>10. Contact</h2>
+      <h2>11. Contact</h2>
       <p><a href="mailto:youniverses.info@gmail.com">youniverses.info@gmail.com</a></p>
       </div>
     </article>
