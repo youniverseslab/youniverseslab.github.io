@@ -25,7 +25,13 @@
   const abrir = (p) => (/^https?:/.test(p.url) ? ` target="_blank" rel="noopener"` : "");
   const nombre = (p) => esc(en() && p.nombre_en ? p.nombre_en : p.nombre);
   const desc = (p) => esc(en() && p.descripcion_en ? p.descripcion_en : p.descripcion);
-  const img = (p, cls) => p.imagen
+  // dibujo de cada app (fase 4.3): la escena en las tarjetas y el icono en la lista; si no tiene (Ruta Verde), su imagen
+  const ESCENA = /^[a-z-]+$/;
+  const img = (p, cls) => p.escena && ESCENA.test(p.escena)
+    ? (cls === "cat-mini"
+      ? `<img class="${cls} cat-icono" src="/kit/iconos/${p.escena}.svg" alt="" data-yv-en-linea>`
+      : `<img class="${cls} cat-escena" src="/kit/escenas/${p.escena}.svg" alt="" loading="lazy" data-yv-en-linea>`)
+    : p.imagen
     ? `<img class="${cls}" src="/${esc(p.imagen)}" alt="" loading="lazy">`
     : `<span class="${cls} cat-sin-img" aria-hidden="true">${esc((p.nombre || "?")[0])}</span>`;
   const etiquetas = (p) => `<span class="cat-tag">${t("tipo", p.tipo)}</span><span class="cat-tag est-${esc(p.estado)}">${t("estado", p.estado)}</span>${p.por ? `<span class="cat-tag por">${en() ? "by" : "por"} ${esc(p.por)}</span>` : ""}`;

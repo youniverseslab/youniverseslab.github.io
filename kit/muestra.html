@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Kit del Lab · muestra</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/kit/kit.css">
+  <script src="/kit/kit.js" data-idiomas="es en"></script>
+  <script src="/kit/anima.js" defer></script>
+  <style>
+    body { margin: 0; background: var(--yv-bg); }
+    main { max-width: 980px; margin: 0 auto; padding: var(--yv-e-5) var(--yv-e-4) 80px; display: flex; flex-direction: column; gap: var(--yv-e-6); }
+    section > .yv-etiqueta { display: block; margin-bottom: var(--yv-e-3); }
+    .fila { display: flex; flex-wrap: wrap; gap: var(--yv-e-3); align-items: center; }
+    .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--yv-e-3); }
+    .tarjeta { background: var(--yv-panel); border: 1px solid var(--yv-line); border-radius: var(--yv-r-l); overflow: hidden; }
+    .tarjeta .pie { padding: 10px 14px 14px; display: flex; align-items: center; gap: 10px; }
+    .tarjeta .pie b { display: block; font-size: var(--yv-t-m); }
+    .tarjeta .pie span.f { font-size: var(--yv-t-xs); color: var(--yv-muted); }
+    .tarjeta [data-yv-escena] { background: var(--yv-soft); --yv-hueco: var(--yv-soft); }
+    .muestra-color { width: 120px; border-radius: var(--yv-r-m); overflow: hidden; border: 1px solid var(--yv-line); font-size: var(--yv-t-xs); background: var(--yv-panel); }
+    .muestra-color i { display: block; height: 44px; }
+    .muestra-color span { display: block; padding: 6px 8px; color: var(--yv-muted); }
+    .iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--yv-e-3); }
+    .iconos > div { display: flex; align-items: center; gap: 8px; font-size: var(--yv-t-s); }
+    .ui { display: flex; flex-wrap: wrap; gap: 14px; font-size: 22px; color: var(--yv-ink); }
+    .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--yv-e-4); }
+  </style>
+</head>
+<body class="yv">
+  <div data-yv-cabecera data-app="Revela" data-funcion="edita tus fotos" data-funcion-en="photo editor" data-icono="revela"></div>
+  <main>
+    <header>
+      <span class="yv-etiqueta">Kit del Lab · fase 4.3</span>
+      <h1 class="yv-titulo" style="margin-top:8px">Muestra del kit común</h1>
+      <p class="yv-nota" style="margin-top:8px">Página de prueba (no está enlazada ni en el mapa del sitio). Arriba, la cabecera pequeña de una app con su icono y «Nombre · función».</p>
+    </header>
+
+    <section>
+      <span class="yv-etiqueta">Letra · Inter</span>
+      <p class="yv-titulo">Título 34 · Programa tu universo</p>
+      <p class="yv-subtitulo" style="margin-top:6px">Subtítulo 26 · Edita tus vídeos</p>
+      <p class="yv-apartado" style="margin-top:6px">Apartado 20 · Exportar</p>
+      <p class="yv-texto" style="margin-top:6px">Texto 16 · Todo funciona en tu dispositivo, sin subir nada a ningún servidor. Áéíóú ñ ¿? ¡! € 0123456789</p>
+      <p class="yv-nota" style="margin-top:6px">Nota 14 · Se guarda solo en este navegador.</p>
+    </section>
+
+    <section>
+      <span class="yv-etiqueta">Colores</span>
+      <div class="fila">
+        <div class="muestra-color"><i style="background:var(--yv-planeta)"></i><span>Planeta #6C5CE7</span></div>
+        <div class="muestra-color"><i style="background:var(--yv-anillo)"></i><span>Anillo (cambia)</span></div>
+        <div class="muestra-color"><i style="background:var(--yv-violeta-suave)"></i><span>Violeta suave</span></div>
+        <div class="muestra-color"><i style="background:var(--yv-violet)"></i><span>Acento (texto)</span></div>
+        <div class="muestra-color"><i style="background:var(--yv-ok)"></i><span>Bien</span></div>
+        <div class="muestra-color"><i style="background:var(--yv-aviso)"></i><span>Cuidado</span></div>
+        <div class="muestra-color"><i style="background:var(--yv-error)"></i><span>Error</span></div>
+      </div>
+    </section>
+
+    <section>
+      <span class="yv-etiqueta">Iconos de las apps (quietos)</span>
+      <div class="iconos" id="iconos"></div>
+    </section>
+
+    <section>
+      <span class="yv-etiqueta">Escenas · una vez al entrar, otra al pasar el ratón o tocar</span>
+      <div class="rejilla" id="escenas"></div>
+    </section>
+
+    <section>
+      <span class="yv-etiqueta">Botones</span>
+      <div class="fila">
+        <button class="yv-boton"><span data-yv-ui="descargar"></span>Exportar</button>
+        <button class="yv-boton yv-secundario">Cancelar</button>
+        <button class="yv-boton yv-suave"><span data-yv-ui="ajustes"></span>Ajustes</button>
+        <button class="yv-boton yv-peligro"><span data-yv-ui="borrar"></span>Borrar</button>
+        <button class="yv-boton" disabled>Desactivado</button>
+        <button class="yv-boton yv-pequeno">Pequeño</button>
+        <button class="yv-boton yv-redondo yv-secundario" aria-label="Cerrar"><span data-yv-ui="cerrar"></span></button>
+        <button class="yv-boton yv-redondo" aria-label="Añadir"><span data-yv-ui="mas"></span></button>
+      </div>
+    </section>
+
+    <section class="dos">
+      <div>
+        <span class="yv-etiqueta">Campos</span>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <label class="yv-campo"><span>Nombre del proyecto</span><input value="Vídeo de Navidad"><small>Se ve en la lista.</small></label>
+          <label class="yv-campo"><span>Formato</span><select><option>MP4 (H.264)</option><option>WebM</option></select></label>
+          <label class="yv-campo yv-mal"><span>Ancho</span><input value="-20"><small>Tiene que ser un número mayor que 0.</small></label>
+          <label class="yv-campo"><span>Notas</span><textarea>Pendiente: subtítulos.</textarea></label>
+          <label class="yv-campo yv-fila"><input type="checkbox" checked> Recordar en este navegador</label>
+          <label class="yv-campo"><span>Calidad</span><input type="range" value="70"></label>
+        </div>
+      </div>
+      <div>
+        <span class="yv-etiqueta">Ventana de alto fijo con pestañas</span>
+        <section class="yv-ventana" data-yv-pestanas style="--yv-ventana-alto: 300px">
+          <div class="yv-pestanas" role="tablist" aria-label="Ficha">
+            <button role="tab" aria-selected="true" aria-controls="m-p1">Resumen</button>
+            <button role="tab" aria-controls="m-p2">Tareas</button>
+            <button role="tab" aria-controls="m-p3">Diario</button>
+          </div>
+          <div class="yv-ventana-cuerpo">
+            <div role="tabpanel" id="m-p1"><p class="yv-texto">La ventana mide siempre lo mismo. Lo que no cabe se baja con la barra lateral.</p></div>
+            <div role="tabpanel" id="m-p2" hidden><p class="yv-texto">Una pestaña corta: la ventana no encoge.</p></div>
+            <div role="tabpanel" id="m-p3" hidden></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section>
+      <span class="yv-etiqueta">Avisos</span>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="yv-aviso yv-info"><span data-yv-ui="info"></span><span>Todo se queda en tu dispositivo.</span></div>
+        <div class="yv-aviso yv-ok"><span data-yv-ui="ok"></span><span>Copia guardada.</span></div>
+        <div class="yv-aviso yv-cuidado"><span data-yv-ui="aviso"></span><span>El archivo es muy grande: puede tardar.</span></div>
+        <div class="yv-aviso yv-mal"><span data-yv-ui="error"></span><span>No se pudo abrir el archivo.</span></div>
+        <div class="fila"><button class="yv-boton yv-secundario yv-pequeno" onclick="YV.aviso('Guardado','ok')">Probar aviso que aparece</button></div>
+      </div>
+    </section>
+
+    <section>
+      <span class="yv-etiqueta">Iconos de interfaz</span>
+      <div class="ui" id="ui"></div>
+    </section>
+  </main>
+  <script>
+    const NOMBRES = { lab: ["YOUNIVERSES Lab", "el estudio"], secuencia: ["Secuencia", "edita tus vídeos"], alquimia: ["Alquimia", "convertidor de archivos"], pixela: ["Pixela", "taller de pixel art"], orbita: ["Órbita", "programa tus vídeos"], tinta: ["Tinta", "escribe tu historia"], refugio: ["Refugio", "tu sala de lectura"], syds: ["Syds", "genera y produce beats"], portals: ["Portals", "del móvil al PC"], rec: ["REC", "pantalla, cámara y voz"], revela: ["Revela", "edita tus fotos"], projects: ["PROjects", "organiza tus proyectos"] };
+    document.getElementById("iconos").innerHTML = YV.apps.map((a) => `<div><span data-yv-icono="${a}" aria-hidden="true"></span><span data-yv-icono="${a}" data-pestana aria-hidden="true" style="width:16px;height:16px"></span>${NOMBRES[a][0]}</div>`).join("");
+    document.getElementById("escenas").innerHTML = YV.apps.map((a) => `<div class="tarjeta"><div data-yv-escena="${a}"></div><div class="pie"><span data-yv-icono="${a}" aria-hidden="true" style="width:32px;height:32px"></span><div><b>${NOMBRES[a][0]}</b><span class="f">${NOMBRES[a][1]}</span></div></div></div>`).join("")
+      + ["web-contacto", "web-copia"].map((a) => `<div class="tarjeta"><div data-yv-escena="${a}"></div><div class="pie"><div><b>${a === "web-copia" ? "Copia" : "Contacto"}</b><span class="f">dibujo de la web</span></div></div></div>`).join("");
+    document.getElementById("ui").innerHTML = ["cerrar","mas","menos","atras","adelante","buscar","descargar","subir","borrar","editar","ajustes","copiar","ok","info","aviso","error","menu","mas_opciones","play","pausa","enlace"].map((n) => `<span data-yv-ui="${n}" title="${n}"></span>`).join("");
+    document.getElementById("m-p3").innerHTML = Array.from({ length: 14 }, (_, i) => `<p class="yv-texto" style="margin:0 0 10px"><b>${21 - i}/12</b> · Entrada del diario número ${14 - i}.</p>`).join("");
+  </script>
+</body>
+</html>

@@ -13,12 +13,21 @@
   const etiquetas = (p) => `<span class="cat-etq"><span class="cat-tag">${T(...par(TIPO, p.tipo))}</span><span class="cat-tag est-${esc(p.estado)}">${T(...par(ESTADO, p.estado))}</span></span>`;
   // el editor se abre en otra pestaña en toda la web; las direcciones de fuera, también
   const destino = (p) => (p.url === "/editor" || /^https?:/.test(p.url) ? ` target="_blank" rel="noopener"` : "");
+  // Portada en grande: la escena de la app; con CAPTURA, también una captura pequeña encima (opción C de la 4.3).
+  const CAPTURA = true;
+  const ESCENA = /^[a-z-]+$/;
+  const dibujo = (p) => {
+    if (!p.escena || !ESCENA.test(p.escena)) return img(p, "p-grande-img", false);
+    const cap = CAPTURA && p.imagen ? `<img class="p-captura" src="/${esc(p.imagen)}" alt="" loading="lazy">` : "";
+    return `<span class="p-grande-img p-escena"><img class="p-escena-svg" src="/kit/escenas/${p.escena}.svg" alt="" data-yv-en-linea>${cap}</span>`;
+  };
+  const mini = (p) => p.escena && ESCENA.test(p.escena) ? `<img class="cat-mini cat-icono" src="/kit/iconos/${p.escena}.svg" alt="" data-yv-en-linea>` : img(p, "cat-mini", true);
   const img = (p, cls, perezosa) => p.imagen ? `<img class="${cls}" src="/${esc(p.imagen)}" alt=""${perezosa ? ` loading="lazy"` : ""}>` : `<span class="${cls} cat-sin-img" aria-hidden="true">${esc((p.nombre || "?")[0])}</span>`;
 
-  const grande = (p) => `<a class="p-grande" href="${esc(p.url)}"${destino(p)}>${img(p, "p-grande-img", false)}<span class="p-grande-txt">${etiquetas(p)}`
+  const grande = (p) => `<a class="p-grande" href="${esc(p.url)}"${destino(p)}>${dibujo(p)}<span class="p-grande-txt">${etiquetas(p)}`
     + `<b>${T(p.nombre, p.nombre_en)}</b><span class="p-desc">${T(p.descripcion, p.descripcion_en)}</span>`
     + `<em>${T((p.accion || "Abrir") + " →", (p.accion_en || p.accion || "Open") + " →")}</em></span></a>`;
-  const fila = (p) => `<a class="cat-fila p-fila" href="${esc(p.url)}"${destino(p)}>${img(p, "cat-mini", true)}`
+  const fila = (p) => `<a class="cat-fila p-fila" href="${esc(p.url)}"${destino(p)}>${mini(p)}`
     + `<span class="cat-txt"><b>${T(p.nombre, p.nombre_en)}</b><span>${T(p.descripcion, p.descripcion_en)}</span></span>${etiquetas(p)}<span class="p-flecha" aria-hidden="true">→</span></a>`;
 
   function html(proyectos) {

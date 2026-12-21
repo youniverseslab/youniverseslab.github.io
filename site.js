@@ -42,8 +42,12 @@
   };
   document.addEventListener("click", (e) => { if (e.target.closest(".install, [data-install]")) window.yvInstall(); });
 
-  // ---------- dibujos de cabecera: quietos si se pide menos movimiento (las órbitas usan animación SVG) ----------
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) addEventListener("DOMContentLoaded", () => document.querySelectorAll("svg.ilus").forEach((s) => s.pauseAnimations && s.pauseAnimations()));
+  // ---------- dibujos: regla de animación del Lab (una vez al entrar y otra al pasar el ratón o tocarlos; quietos
+  // si se pide menos movimiento). La lleva /kit/anima.js, que se carga solo en las páginas con dibujos. ----------
+  addEventListener("DOMContentLoaded", () => {
+    if (window.YVAnima || !document.querySelector("svg.ilus, svg.yv-escena, svg[data-yv-anima], img[data-yv-en-linea], [data-yv-anima-luego]")) return;
+    const s = document.createElement("script"); s.src = "/kit/anima.js"; document.head.append(s);
+  });
 
   // ---------- funcionar sin conexión ----------
   if ("serviceWorker" in navigator && location.protocol === "https:" && window.self === window.top) {

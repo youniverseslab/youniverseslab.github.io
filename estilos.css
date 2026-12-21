@@ -1,4 +1,16 @@
-:root { --ink: #12131F; --muted: #6B6C7B; --violet: #6C5CE7; --line: #E7E6F0; --soft: #F6F5FC; }
+/* Inter, la letra del Lab: el archivo está en /kit/fuentes (licencia en /kit/fuentes/licencias) */
+@font-face {
+  font-family: Inter; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(/kit/fuentes/inter-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: Inter; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(/kit/fuentes/inter-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+:root { --ink: #12131F; --muted: #6B6C7B; --violet: #6C5CE7; --line: #E7E6F0; --soft: #F6F5FC;
+  --yv-anillo: #A99EF5; --yv-hueco: #FFFFFF; /* anillo y luna de los dibujos (cambian con el modo) y fondo que asoma en algunos */ }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
@@ -183,7 +195,7 @@ html:not([data-lang="en"]) .nl-mail .button.en, html[data-lang="en"] .nl-mail .b
 /* ---------- botón de modo claro / oscuro ---------- */
 
 /* ---------- modo oscuro ---------- */
-html[data-theme="dark"] { --ink: #ECEBF5; --muted: #A4A3B8; --violet: #8B7DFF; --line: #2B2C40; --soft: #171826; --panel: #151624; color-scheme: dark; }
+html[data-theme="dark"] { --ink: #ECEBF5; --muted: #A4A3B8; --violet: #8B7DFF; --line: #2B2C40; --soft: #171826; --panel: #151624; color-scheme: dark; --yv-anillo: #ECEBF5; --yv-hueco: #0E0F18; }
 html[data-theme="dark"] body { background: #0E0F18; }
 html[data-theme="dark"] code { background: #26243F; }
 html[data-theme="dark"] .tool, html[data-theme="dark"] .yv-dialog > div, html[data-theme="dark"] .button.alt,
@@ -238,6 +250,12 @@ html[data-theme="dark"] img[src$="simbolo-animado.svg"] { content: url("img/simb
 .cat-card { display: flex; flex-direction: column; background: var(--panel, #fff); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; color: var(--ink); text-decoration: none; transition: transform .15s, border-color .15s; }
 .cat-card:hover { transform: translateY(-2px); border-color: var(--violet); }
 .cat-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--line); }
+.cat-img.cat-escena { object-fit: contain; background: var(--soft); --yv-hueco: var(--soft); padding: 4% 2%; }
+svg.cat-img.cat-escena { height: auto; }
+.cat-mini.cat-icono { object-fit: contain; background: var(--soft); padding: 4px 18px; --yv-hueco: var(--soft); overflow: visible; }
+.p-escena { position: relative; display: block; background: var(--soft); --yv-hueco: var(--soft); }
+.p-escena > .p-escena-svg { position: absolute; inset: 6% 3%; width: 94%; height: 88%; }
+.p-captura { position: absolute; right: 4%; bottom: 7%; width: 34%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(18, 19, 31, .16); background: var(--panel, #fff); }
 .cat-sin-img { display: grid; place-items: center; font-size: 2.4rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #8B7DFF, #5443CF); }
 .cat-body { display: flex; flex-direction: column; gap: .45rem; padding: .95rem 1.05rem 1.05rem; flex: 1; }
 .cat-body b { font-size: 1.08rem; }
@@ -322,14 +340,16 @@ main.inicio > .section-title { margin-top: 3.4rem; }
 /* mismo aire que el símbolo de la portada: unos 24 px bajo la cabecera y unos 42 px hasta el título */
 .hero.small:has(.ilus) { padding-top: 22px; }
 .ilus { display: block; width: min(380px, 94%); height: auto; margin: 0 auto; overflow: visible; }
-.ilus-anillo { fill: none; stroke: var(--ink); stroke-width: 3.6; stroke-linecap: round; }
-.ilus-luna { fill: var(--ink); }
+.ilus.yv-escena, img.ilus { cursor: default; }
+.ilus-anillo { fill: none; stroke: var(--yv-anillo); stroke-width: 3.6; stroke-linecap: round; }
+.ilus-luna { fill: var(--yv-anillo); }
 .ilus-orbita { fill: none; stroke: var(--violet); stroke-opacity: .35; stroke-width: 1.5; stroke-dasharray: 1.5 6.5; stroke-linecap: round; }
-.ilus-estrella { fill: var(--violet); animation: ilus-brilla 3.4s ease-in-out infinite; }
-.ilus-salta { animation: ilus-salta 6s ease-in-out infinite; }
-@keyframes ilus-brilla { 0%, 100% { opacity: .2; } 50% { opacity: .9; } }
-@keyframes ilus-salta { 0%, 22%, 100% { transform: translateY(0); } 9% { transform: translateY(-9px); } }
-.ilus-flota { animation: ilus-flota 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+/* regla de la 4.3: los dibujos se animan una vez al entrar (y otra al pasar el ratón o tocarlos, con /kit/anima.js) */
+.ilus-estrella { fill: var(--violet); opacity: .5; animation: ilus-brilla 1.8s ease-in-out 1 both; }
+.ilus-salta { animation: ilus-salta 1.8s ease-in-out 1; }
+@keyframes ilus-brilla { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes ilus-salta { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-9px); } }
+.ilus-flota { animation: ilus-flota 1.8s ease-in-out 1; transform-box: fill-box; transform-origin: center; }
 @keyframes ilus-flota { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-4px, 5px) rotate(-6deg); } }
 .hero.small .ilus + h1 { margin-top: 42px; }
 /* Mismo aire en todas las páginas (21/12): con dibujo o símbolo, unos 24 px bajo la cabecera y 42 px hasta el título (como la portada);
