@@ -3,10 +3,10 @@
   "proyectos": [
     {
       "id": "editor",
-      "nombre": "Editor de vídeo",
-      "nombre_en": "Video editor",
-      "descripcion": "Monta vídeos con capas, textos, música y subtítulos automáticos, desde el navegador.",
-      "descripcion_en": "Edit videos with layers, text, music and automatic subtitles, right in your browser.",
+      "nombre": "Secuencia",
+      "nombre_en": "Secuencia",
+      "descripcion": "Editor de vídeo con capas, textos, música y subtítulos automáticos, desde el navegador.",
+      "descripcion_en": "Video editor with layers, text, music and automatic subtitles, right in your browser.",
       "tipo": "web",
       "estado": "beta",
       "url": "/editor",

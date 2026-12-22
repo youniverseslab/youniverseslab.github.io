@@ -11,7 +11,7 @@
   const APPS = [
     { id: "web", es: "Web y catálogo", en: "Website and catalog", que: ["Tema, idioma y vista del catálogo", "Theme, language and catalog view"], ls: (k) => /^yv-/.test(k) && !/^yv-(tl-h|tour|projects-)/.test(k) && !SECRETO(k), db: [] },
     { id: "projects", es: "PROjects", en: "PROjects", que: ["Tu lista de proyectos (se trae de GitHub) y preferencias", "Your project list (fetched from GitHub) and preferences"], ls: (k) => /^yv-projects-/.test(k) && !SECRETO(k), db: [] },
-    { id: "editor", es: "Editor de vídeo", en: "Video editor", que: ["Proyectos, clips y ajustes", "Projects, clips and settings"], ls: (k) => /^yv-(tl-h|tour)/.test(k), db: ["youniverses-editor"] },
+    { id: "editor", es: "Secuencia", en: "Secuencia", que: ["Proyectos, clips y ajustes", "Projects, clips and settings"], ls: (k) => /^yv-(tl-h|tour)/.test(k), db: ["youniverses-editor"] },
     { id: "bus", es: "Bus (Ruta Verde)", en: "Bus (Ruta Verde)", que: ["Favoritos, sitios y rutas recientes", "Favorites, places and recent routes"], ls: (k) => /^rv-|^ctas\./.test(k), db: [] },
     { id: "pixeles", es: "Taller de píxeles", en: "Pixel workshop", que: ["Dibujos y preferencias", "Drawings and preferences"], ls: (k) => /^pixeles-/.test(k), db: ["taller-pixeles"] },
     { id: "beats", es: "Fábrica de Beats", en: "Beat factory", que: ["Samples, beats y preferencias", "Samples, beats and preferences"], ls: (k) => /^fdb/.test(k), db: ["fdb-samples"] },

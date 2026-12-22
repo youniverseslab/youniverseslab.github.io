@@ -2,7 +2,7 @@
 
 Lo que comparten todas las apps de YOUNIVERSES Lab: la letra (Inter), los colores, el modo claro/oscuro, el idioma, una cabecera pequeña con vuelta al Lab, el icono y la escena de cada app (fase 4.3) y los componentes (botones, campos, ventanas de alto fijo con pestañas, avisos e iconos de interfaz). Se ven todos juntos en `/kit/muestra` (página de prueba, sin enlazar ni en el mapa del sitio). Para **descargar** logos, iconos, escenas, colores y letras (personas, no código): el kit de marca en `/marca`. El modo y el idioma se guardan con las mismas claves que la web principal (`yv-theme` e `yv-lang`), así que lo que se elige en el Lab se ve igual en cada app, y al revés.
 
-Cada app lo añade cuando le toca, sin cambiar su estética de golpe (eso es la fase 4). De momento lo usa **Revela**.
+Cada app lo añade cuando le toca, sin cambiar su estética de golpe (eso es la fase 4). De momento lo usan **Revela** y **Secuencia** (`/editor`; siempre oscura y sin la cabecera del kit: su propia barra lleva el icono y el nombre, para no quitar sitio al vídeo).
 
 ## Cómo se añade a una app
 

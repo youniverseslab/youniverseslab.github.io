@@ -11,7 +11,7 @@
   const par = (tabla, k) => tabla[k] || [k, k];
 
   const etiquetas = (p) => `<span class="cat-etq"><span class="cat-tag">${T(...par(TIPO, p.tipo))}</span><span class="cat-tag est-${esc(p.estado)}">${T(...par(ESTADO, p.estado))}</span></span>`;
-  // el editor se abre en otra pestaña en toda la web; las direcciones de fuera, también
+  // Secuencia (/editor) se abre en otra pestaña en toda la web; las direcciones de fuera, también
   const destino = (p) => (p.url === "/editor" || /^https?:/.test(p.url) ? ` target="_blank" rel="noopener"` : "");
   // Portada en grande: la escena de la app; con CAPTURA, también una captura pequeña encima (opción C de la 4.3).
   const CAPTURA = true;

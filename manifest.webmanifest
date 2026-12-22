@@ -41,8 +41,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Editor de vídeo",
-      "short_name": "Editor",
+      "name": "Secuencia · edita tus vídeos",
+      "short_name": "Secuencia",
       "url": "/editor",
       "icons": [
         {
