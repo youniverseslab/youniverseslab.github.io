@@ -80,7 +80,11 @@ html[data-theme="dark"] .yv-cabecera .yv-tema .yv-claro { display: inline; }
 }
 html:not([data-lang="en"]) .yv-cabecera [data-yv-idioma="es"], html[data-lang="en"] .yv-cabecera [data-yv-idioma="en"] { background: var(--yv-violet); color: #fff; }
 .yv-cabecera :focus-visible { outline: 2px solid var(--yv-violet); outline-offset: 2px; }
+.yv-cabecera a.yv-vuelta, .yv-cabecera .yv-barra, .yv-cabecera .yv-tema, .yv-cabecera .yv-idioma { flex: none; } /* si falta sitio, encoge el nombre, nunca los botones */
 @media (max-width: 420px) { .yv-cabecera .yv-lab { display: none; } }
+@media (max-width: 560px) { .yv-cabecera:has(.yv-idioma) .yv-lab { display: none; } }
+/* con el botón de idioma no cabe también la función: se queda solo el nombre */
+@media (max-width: 440px) { .yv-cabecera:has(.yv-idioma) .yv-funcion, .yv-cabecera:has(.yv-idioma) .yv-punto { display: none; } }
 @media (max-width: 340px) { .yv-cabecera .yv-funcion, .yv-cabecera .yv-punto { display: none; } }
 @media (prefers-reduced-motion: reduce) { .yv-cabecera * { transition: none !important; } }
 
