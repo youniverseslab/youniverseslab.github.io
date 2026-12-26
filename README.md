@@ -15,6 +15,6 @@ Edita, convierte, graba, dibuja y lee desde el navegador.<br>
 
 <div align="center">
 
-<sub>© 2026 YOUNIVERSES Lab · Código [GPL-3.0](LICENSE) · [Créditos](CREDITOS.md)</sub>
+<sub>© 2026 YOUNIVERSES Lab · Todos los derechos reservados · [Créditos](CREDITOS.md)</sub>
 
 </div>
