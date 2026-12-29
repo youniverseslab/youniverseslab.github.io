@@ -15,7 +15,7 @@ const CHECK = process.argv.includes("--check");
 const SIN_CABECERA = new Set(["admin.html"]);
 const FUERA_DEL_MAPA = new Set(["404.html", "admin.html", "marca.html"]); // marca: kit de marca, oculto de momento
 // Rutas que viven en otros repositorios pero forman parte de la web principal.
-const EXTRA_EN_MAPA = ["/editor/", "/convertidor/"];
+const EXTRA_EN_MAPA = ["/convertidor/"];
 
 const quitarComentario = (s) => s.replace(/^<!--[\s\S]*?-->\n/, "").trim();
 const CABECERA = quitarComentario(readFileSync(join(RAIZ, "plantillas/cabecera.html"), "utf8"));

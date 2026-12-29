@@ -2,7 +2,7 @@
   "id": "/",
   "name": "YOUNIVERSES",
   "short_name": "YOUNIVERSES",
-  "description": "Editor de vídeo, convertidor de archivos y herramientas para creadores. Todo en tu dispositivo.",
+  "description": "Convertidor de archivos: audio, vídeo, imágenes, documentos y PDF. Todo en tu dispositivo.",
   "start_url": "/?app=1",
   "scope": "/",
   "display": "standalone",
@@ -41,31 +41,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Secuencia · edita tus vídeos",
-      "short_name": "Secuencia",
-      "url": "/editor",
-      "icons": [
-        {
-          "src": "/img/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
       "name": "Convertidor",
       "short_name": "Convertidor",
       "url": "/convertidor",
-      "icons": [
-        {
-          "src": "/img/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Catálogo",
-      "short_name": "Catálogo",
-      "url": "/catalogo",
       "icons": [
         {
           "src": "/img/icon-192.png",
