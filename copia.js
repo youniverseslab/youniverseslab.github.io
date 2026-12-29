@@ -7,7 +7,7 @@
   const tr = (es, en_) => (en() ? en_ : es);
 
   // Las apps que viven en esta dirección y lo que guarda cada una (por el nombre con el que lo guarda).
-  // Copa a Copa y la web de yiouyi viven en otras direcciones: sus datos no se ven desde aquí.
+  // Copa a Copa vive en otra dirección: sus datos no se ven desde aquí.
   const APPS = [
     { id: "web", es: "Web y catálogo", en: "Website and catalog", que: ["Tema, idioma y vista del catálogo", "Theme, language and catalog view"], ls: (k) => /^yv-/.test(k) && !/^yv-(tl-h|tour|projects-)/.test(k) && !SECRETO(k), db: [] },
     { id: "projects", es: "PROjects", en: "PROjects", que: ["Tu lista de proyectos (se trae de GitHub) y preferencias", "Your project list (fetched from GitHub) and preferences"], ls: (k) => /^yv-projects-/.test(k) && !SECRETO(k), db: [] },

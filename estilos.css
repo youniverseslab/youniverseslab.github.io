@@ -303,7 +303,6 @@ html[data-theme="dark"] .cat-tag.est-revision { background: #122338; color: #7DB
 .cat-otros-t { font-size: 1.05rem; margin: 2.6rem 0 .8rem; color: var(--muted); font-weight: 600; }
 .cat-otros { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.1rem; margin-bottom: 1rem; }
 .cat-otro { display: grid; gap: .2rem; padding: 1.1rem 1.2rem; border-radius: 16px; text-decoration: none; color: #fff; background: linear-gradient(135deg, #1b1c2e, #3a2f7a); border: 1px solid transparent; transition: transform .15s; }
-.cat-otro.yiouyi { background: linear-gradient(135deg, #2a1420, #7a2f5a); }
 .cat-otro:hover { transform: translateY(-2px); }
 .cat-otro strong { font-size: 1.1rem; }
 .cat-otro > span { color: #cfcbe9; font-size: .92rem; }

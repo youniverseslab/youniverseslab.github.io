@@ -3,7 +3,7 @@
 // si cambia un icono, cambia también aquí. Sirve también para que cualquier chat sepa qué piezas hay.
 //   node scripts/marca.mjs          → escribe marca.json
 //   node scripts/marca.mjs --check  → solo comprueba que está al día (lo usa GitHub en cada subida)
-// Para añadir otra identidad (yiouyi, diosdepiloto): una entrada más en IDENTIDADES con sus logos, colores y letras.
+// Para añadir otra identidad (diosdepiloto): una entrada más en IDENTIDADES con sus logos, colores y letras.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
